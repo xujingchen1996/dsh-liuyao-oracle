@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Liuyao Oracle">
+  <defs>
+    <linearGradient id="ly-oracle-icon-gold" x1="7" y1="5" x2="29" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff2c0"/>
+      <stop offset="0.38" stop-color="#e2b457"/>
+      <stop offset="0.68" stop-color="#b77b29"/>
+      <stop offset="1" stop-color="#f1d387"/>
+    </linearGradient>
+    <linearGradient id="ly-oracle-icon-crimson" x1="9" y1="6" x2="26" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8f1226"/>
+      <stop offset="1" stop-color="#40060f"/>
+    </linearGradient>
+  </defs>
+  <circle cx="18" cy="18" r="14.6" fill="none" stroke="url(#ly-oracle-icon-gold)" stroke-width="1.2" opacity="0.72"/>
+  <circle cx="18" cy="18" r="13" fill="none" stroke="url(#ly-oracle-icon-gold)" stroke-width="1.7"/>
+  <circle cx="18" cy="18" r="9.3" fill="url(#ly-oracle-icon-crimson)"/>
+  <path d="M18 8.7a9.3 9.3 0 0 1 0 18.6 4.65 4.65 0 0 1 0-9.3 4.65 4.65 0 0 0 0-9.3Z" fill="url(#ly-oracle-icon-gold)"/>
+  <circle cx="18" cy="13.35" r="1.8" fill="url(#ly-oracle-icon-crimson)"/>
+  <circle cx="18" cy="22.65" r="1.8" fill="url(#ly-oracle-icon-gold)"/>
+  <circle cx="18" cy="8.7" r="0.95" fill="#fff2c0"/>
+  <circle cx="18" cy="27.3" r="0.95" fill="url(#ly-oracle-icon-gold)"/>
+</svg>

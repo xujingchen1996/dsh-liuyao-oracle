@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Liuyao divination",
+    "description": "Opens a Liuyao oracle panel from More in the sidebar: a blood-red stage with a rotating gold bagua disc and a realistic coin ritual. Each throw drops three metal Tongbao coins onto the disc; they spin like tops, settle to show their faces, and six throws form the hexagram. Choose Qianlong, Kangxi, Shunzhi, Yongzheng or Jiaqing Tongbao, or the personal Chuang/T coin, with synthesized metal sound. A classical gold-ink log tracks real milestones; the completed reading appears on an aged golden scroll in either Classic mode (unrolling right to left with vertical text) or Vertical mode (unrolling top to bottom with horizontal text), with tabs to switch today’s readings and matching left/right or up/down page controls. The default reading uses the account’s Flash model at Max reasoning with Agent Teams; click the badge at top right to change model, reasoning effort, team and coin. Limited to three readings per day; no chat composer is shown; oracle work runs in a hidden background session. Each reading uses model quota, and questions and readings are stored locally under ~/.dsh/state/liuyao. Readings are for cultural interest and entertainment only."
+  }
+}

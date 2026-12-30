@@ -1,0 +1,11 @@
+# 六爻占卜：宿主路由 /liuyao-api 与解卦智能体生命周期。
+# provider/model 留空时会实时跟随当前账户默认模型；推理强度固定取下面配置（默认 Max）。
+# 面板没有预先固定，因此它会出现在左侧栏固定面板下方的“更多”菜单里。
+- insert:
+    - id: liuyao-oracle
+      name: '@local/dsh-liuyao-oracle'
+      config:
+        timeZone: Asia/Shanghai
+        dailyLimit: 3
+        reasoningEffort: max
+        agentPreset: standard
