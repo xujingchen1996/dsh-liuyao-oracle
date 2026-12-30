@@ -209,10 +209,17 @@ test('面板采用血红底色、金色金属八卦盘与旋转光泽动画', ()
 
 test('求问只通过界面内弹窗的 textarea 完成，面板没有聊天输入框或隐藏开关', () => {
   assert.equal((source.match(/h\('textarea'/g) || []).length, 1, 'only the question dialog may render a textarea')
-  assert.equal((source.match(/h\('input'/g) || []).length, 0)
+  // Personal-context fields are the only <input>s; they live inside the settings fieldset, never in the oracle stage.
+  const profileStart = source.indexOf('function ProfileSettingsFields')
+  const profileEnd = source.indexOf('function SettingsForm')
+  const profileSource = source.slice(profileStart, profileEnd)
+  assert.ok(profileStart > 0 && profileEnd > profileStart)
+  assert.ok((profileSource.match(/h\('input'/g) || []).length >= 10)
+  assert.equal((source.match(/h\('input'/g) || []).length, (profileSource.match(/h\('input'/g) || []).length)
   assert.doesNotMatch(source, /contentEditable|contenteditable/)
   assert.doesNotMatch(source, /conversation\.composer|conversation\.input|data-composer-seat/)
-  assert.doesNotMatch(source, /role: 'switch'|type: 'checkbox'|data-composer-seat/)
+  assert.doesNotMatch(source, /type: 'search'|role: 'textbox'.*chat/i)
+  assert.doesNotMatch(source, /data-composer-seat/)
   assert.match(source, /'data-liuyao-panel'/)
   assert.match(source, /data-autofocus/)
   assert.match(source, /role: 'dialog'/)
@@ -350,7 +357,7 @@ test('通宝可选：五种常见通宝与创/T 个人通宝，默认乾隆通�
   assert.match(source, /coinId: coin,/)
   assert.match(source, /coinId,/)
   assert.match(source, /const \[coinId, setCoinId\] = useState\(\(\) => readCoinPreference\(\)\)/)
-  assert.match(source, /const \{ selection: nextSelection, soundEnabled: nextSound, coinId: nextCoin \} = value/)
+  assert.match(source, /const \{ selection: nextSelection, soundEnabled: nextSound, coinId: nextCoin, profile: nextProfile \} = value/)
   assert.match(source, /writeCoinPreference\(chosenCoin\)/)
   assert.match(source, /h\(CoinPreview, \{ styleId: style\.id, face: 'front'/)
   assert.match(source, /h\(CoinPreview, \{ styleId: style\.id, face: 'back'/)
@@ -629,3 +636,187 @@ function findNode(node, predicate) {
   if (node.children !== undefined) return findNode(node.children, predicate)
   return null
 }
+
+test('个人命参表单：三选一生辰、祖籍各级未知与海外、遮蔽净化与请求载荷', () => {
+  const { loaded } = loadClient()
+  const {
+    defaultProfileForm, profileFormErrors, sanitizeProfileForm, buildProfilePayload,
+    normalizeProfileForm, readStoredProfileForm, writeStoredProfileForm, PROFILE_STORAGE_KEY,
+  } = loaded.__test
+  assert.equal(PROFILE_STORAGE_KEY, 'dsh-liuyao:profile:v1')
+  const json = value => JSON.parse(JSON.stringify(value))
+  const empty = defaultProfileForm()
+  assert.deepEqual(json(profileFormErrors(empty)), [])
+  assert.equal(buildProfilePayload(empty), null)
+  assert.equal(readStoredProfileForm().mode, 'none')
+  assert.match(source, /const \[profileForm, setProfileForm\] = useState\(\(\) => readStoredProfileForm\(\)\)/)
+  assert.match(source, /const profilePayload = buildProfilePayload\(profileForm\)/)
+  assert.match(source, /\.\.\.\(profilePayload === null \? \{\} : \{ profile: profilePayload \}\)/)
+  assert.match(source, /writeStoredProfileForm\(storedProfile\)/)
+
+  const solar = sanitizeProfileForm({
+    ...empty,
+    mode: 'solar',
+    solar: { date: '1994-05-06', time: '07:08' },
+    originScope: 'domestic',
+    origin: { province: ' 浙江 ', city: '嘉兴', county: '', township: ' 乌镇 ' },
+    maskGender: false,
+    gender: '女',
+    maskName: false,
+    name: ' 林青 ',
+  })
+  assert.deepEqual(json(buildProfilePayload(solar)), {
+    birth: { kind: 'solar', date: '1994-05-06', time: '07:08' },
+    origin: { scope: 'domestic', province: '浙江', city: '嘉兴', county: null, township: '乌镇' },
+    gender: '女',
+    name: '林青',
+  })
+
+  const lunar = sanitizeProfileForm({
+    ...empty,
+    mode: 'lunar',
+    lunar: { year: '1994', month: '5', day: '8', leap: true, time: '23:59' },
+    originScope: 'overseas',
+    origin: { province: '不应保留', city: '', county: '', township: '' },
+  })
+  assert.deepEqual(json(buildProfilePayload(lunar)), {
+    birth: { kind: 'lunar', year: 1994, month: 5, day: 8, leap: true, time: '23:59' },
+    origin: { scope: 'overseas' },
+    gender: null,
+    name: null,
+  })
+
+  const ganzhi = sanitizeProfileForm({
+    ...empty,
+    mode: 'ganzhi',
+    ganzhi: { year: '甲戌', month: '己巳', day: '丙申', hour: '壬辰', minute: '5' },
+  })
+  assert.deepEqual(json(buildProfilePayload(ganzhi).birth), { kind: 'ganzhi', year: '甲戌', month: '己巳', day: '丙申', hour: '壬辰', minute: 5 })
+  assert.equal(buildProfilePayload({ ...ganzhi, ganzhi: { ...ganzhi.ganzhi, minute: '' } }).birth.minute, null)
+
+  // Masking clears old drafts: only what is used gets serialized locally.
+  const masked = sanitizeProfileForm({ ...solar, maskGender: true, maskName: true })
+  assert.equal(masked.gender, '')
+  assert.equal(masked.name, '')
+  assert.deepEqual(json(masked.origin), { province: '浙江', city: '嘉兴', county: '', township: '乌镇' })
+  assert.equal(masked.mode, 'solar')
+  assert.deepEqual(json(masked.solar), { date: '1994-05-06', time: '07:08' })
+  const raw = JSON.stringify(buildProfilePayload({ ...solar, maskGender: true, maskName: true }))
+  assert.doesNotMatch(raw, /林青|女/)
+
+  // Switching birth mode drops unselected drafts from storage.
+  const switched = sanitizeProfileForm({ ...empty, mode: 'none', solar: { date: '1994-05-06', time: '07:08' } })
+  assert.deepEqual(json(switched.solar), { date: '', time: '' })
+  assert.equal(buildProfilePayload(switched), null)
+
+  // Validation codes drive translated inline errors.
+  assert.deepEqual(json(profileFormErrors({ ...empty, mode: 'solar' }).sort()), ['solarDate', 'solarTime'])
+  assert.deepEqual(json(profileFormErrors({ ...empty, mode: 'lunar', lunar: { year: '1800', month: '13', day: '31', leap: false, time: '08:00' } })), ['lunarDate'])
+  assert.deepEqual(json(profileFormErrors({ ...empty, mode: 'ganzhi', ganzhi: { year: '甲子', month: '甲子', day: '甲子', hour: '', minute: '60' } }).sort()), ['ganzhiMinute', 'ganzhiPillars'])
+  assert.deepEqual(json(profileFormErrors({ ...empty, maskGender: false, maskName: false })), ['gender', 'name'])
+  assert.deepEqual(json(profileFormErrors({ ...empty, originScope: 'domestic', origin: { province: '乡'.repeat(41), city: '', county: '', township: '' } })), ['origin'])
+  assert.equal(buildProfilePayload({ ...empty, mode: 'solar' }), null)
+
+  // Form persistence round-trips; corrupt/incomplete stored drafts fall back to empty.
+  writeStoredProfileForm(solar)
+  const reread = readStoredProfileForm()
+  assert.deepEqual(json(reread), json(sanitizeProfileForm(solar)))
+  assert.equal(normalizeProfileForm(null).mode, 'none')
+  assert.match(source, /\.\.\.\(profilePayload === null \? \{\} : \{ profile: profilePayload \}\)/)
+  assert.match(source, /function ProfileSettingsFields/)
+  assert.match(source, /h\('select', \{\s*className: 'ly-select ly-select--compact ly-profile-gender'/)
+  assert.match(source, /'aria-label': t\('profile\.birth'\)/)
+})
+
+test('每日铃铛几何与物理：左拉自由、右拉受边缘限制，释放后阻尼摆动最终停稳', () => {
+  const { loaded } = loadClient()
+  const { DAILY_BELL, dailyRightLimit, clampBellAngle, stepBell, normalizeDailyState } = loaded.__test
+  assert.equal(DAILY_BELL.pivotX, 122)
+  assert.ok(DAILY_BELL.maxLeft > 1.3)
+  const generous = dailyRightLimit(1000, 2000)
+  const tight = dailyRightLimit(1320, 1440)
+  assert.ok(tight < generous)
+  assert.ok(tight < 0.8, `right edge should limit the pull, got ${tight}`)
+  assert.ok(generous > tight)
+  assert.ok(Math.abs(generous - Math.asin(0.9)) < 1e-9)
+  assert.equal(dailyRightLimit(1500, 1440), 0.12)
+  assert.equal(clampBellAngle(-3, 0.5), -DAILY_BELL.maxLeft)
+  assert.equal(clampBellAngle(3, 0.5), 0.5)
+
+  // Right wall: an energetic swing touches the screen-edge limit and rebounds.
+  let angle = 0.32; let omega = 2.6; let hit = null
+  for (let i = 0; i < 240 && hit === null; i += 1) {
+    const result = stepBell(angle, omega, 1 / 120, 0.42)
+    angle = result.angle; omega = result.omega; hit = result.hit
+  }
+  assert.equal(hit, 'right')
+  assert.ok(omega <= 0, 'the bell reverses direction at the right limit')
+  assert.ok(angle <= 0.42 + 1e-9)
+
+  // Natural damped swing from the far left crosses the middle several times and dies down.
+  angle = -1.25; omega = 0.35
+  let crossings = 0; let previous = angle
+  for (let i = 0; i < 1200; i += 1) {
+    const result = stepBell(angle, omega, 1 / 120, 0.6)
+    angle = result.angle; omega = result.omega
+    if (previous !== 0 && Math.sign(previous) !== Math.sign(angle)) crossings += 1
+    previous = angle
+  }
+  assert.ok(crossings >= 4, `expected several swings, got ${crossings}`)
+  assert.ok(Math.hypot(angle, omega / DAILY_BELL.omega0) < 0.06, 'the damped pendulum must come to rest')
+  assert.equal(normalizeDailyState({ stage: 'nonsense' }), null)
+  assert.equal(normalizeDailyState({ stage: 'sealed' }).stage, 'sealed')
+})
+
+test('每日铃铛结构：红绳折叠、拖动/惯性、铃响、收绳开盒、解字印记与竖向窄卷轴', () => {
+  const { loaded } = loadClient()
+  const { zh, en } = loaded.__test
+  for (const key of ['daily.title', 'daily.unsealedHint', 'daily.tooLate', 'daily.alreadyDone', 'daily.pullHint', 'daily.stampAria', 'daily.scrollTitle', 'daily.scrollKicker', 'daily.drawFailed', 'daily.untieFailed']) {
+    assert.ok(zh[key], `missing zh.${key}`)
+    assert.ok(en[key], `missing en.${key}`)
+  }
+  for (const key of ['profile.title', 'profile.origin', 'profile.birthGanzhi', 'profile.birthLunar', 'profile.birthSolar', 'profile.mask', 'profile.privacy', 'profile.error.ganzhiPillars']) {
+    assert.ok(zh[key], `missing zh.${key}`)
+    assert.ok(en[key], `missing en.${key}`)
+  }
+  assert.match(zh['daily.unsealedHint'], /红绳已解.*上午.*午时.*重新系住/)
+  assert.match(zh['daily.tooLate'], /吉时已过，今日不可求运势/)
+  assert.match(zh['daily.alreadyDone'], /明日请早.*解.*重阅/)
+  assert.match(zh['profile.lead'], /三选一.*分钟.*未知.*海外/)
+  assert.equal(zh['daily.stampChar'], '解')
+
+  assert.match(source, /function DailyBell\(/)
+  assert.match(source, /function DailyScroll\(/)
+  assert.match(source, /h\(DailyBell, \{ t, soundEnabled, initialDaily: data\.daily \}\)/)
+  assert.match(source, /requestDaily\('\/daily\/untie', 'POST'\)/)
+  assert.match(source, /requestDaily\('\/daily\/draw', 'POST'\)/)
+  assert.match(source, /requestDaily\('\/daily', 'GET'\)/)
+  assert.match(source, /window\.setInterval\(\(\) => \{[\s\S]*?refreshDaily\(\{ notify: true \}\)[\s\S]*?\}, 20000\)/)
+  assert.match(source, /className: 'ly-daily-folded'/)
+  assert.match(source, /className: `ly-daily-bell\$\{phase === 'dragging' \? ' is-grabbing' : ''\}`/)
+  assert.match(source, /onPointerDown: onBellPointerDown/)
+  assert.match(source, /setPointerCapture\?\.\(event\.pointerId\)/)
+  assert.match(source, /const nextAngle = clampBellAngle\(raw, drag\.rightLimit\)/)
+  assert.match(source, /stepBell\(angleRef\.current, omegaRef\.current, dt \/ 2, rightLimit\)/)
+  assert.match(source, /playBell\(soundRef\.current, 0\.24, 0\.3\)/)
+  assert.match(source, /playBell\(soundRef\.current, 0\.2, 0\.2\)/)
+  assert.match(source, /dailyBellHits/)
+  assert.match(source, /const bell = \[/)
+  assert.match(source, /className: 'ly-daily-lid-inner'/)
+  assert.match(source, /className: 'ly-daily-stamp', 'aria-hidden': 'true' \}, t\('daily\.stampChar'\)/)
+  assert.match(source, /writing-mode: vertical-rl/)
+  assert.match(source, /\.ly-daily-scroll-rod--top/)
+  assert.match(source, /\.ly-daily-scroll-rod--bottom/)
+  assert.match(source, /'data-daily-scroll': ''/)
+  assert.match(source, /event\.key === 'Escape'/)
+  assert.match(source, /pointerdown', onPointerDownOutside, true/)
+  assert.match(source, /onClick: onStampClick/)
+  assert.match(source, /className: 'ly-daily-box-mouth'/)
+  assert.match(source, /is-open .ly-daily-lid-inner\{ opacity: 1; visibility: visible; pointer-events: auto; \}|\.ly-daily-box\.is-open \.ly-daily-lid-inner \{ opacity: 1; visibility: visible; pointer-events: auto; \}/)
+  assert.match(source, /const bellAria = t\('daily\.bellAria', \{ state: stageLabel \}\)/)
+  assert.match(source, /finally \{\s*untieBusyRef\.current = false/)
+  assert.match(source, /phaseRef\.current !== 'idle'/)
+  assert.match(source, /className: 'ly-top-right'/)
+  assert.match(source, /\.ly-topbar \{|\.ly-top-right \{/)
+  assert.match(source, /@media \(max-width: 860px\) \{[\s\S]*?\.ly-daily \{ position: relative; top: auto; right: auto;/)
+})

@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import {
   createHarness,
   defaultAnswer,
@@ -91,6 +92,116 @@ test('HTTP 校验：方法与同源标识、空问题、超长问题、坏 JSON�
   assert.equal(h.events.agents.length, 0)
   const state = await request(h.route, { url: '/liuyao-api/state' })
   assert.equal(state.json.used, 0)
+})
+
+test('每日求签 API：同源校验、解绳一次、抽签幂等、午时过期与次日恢复，且不占三卦额度', async (t) => {
+  const h = createHarness(t)
+  h.service.store.now = () => new Date('2026-12-29T01:00:00.000Z')
+  h.service.store.pickDailySignId = () => 7
+
+  let response = await request(h.route, { url: '/liuyao-api/daily' })
+  assert.equal(response.status, 200)
+  assert.equal(response.json.daily.stage, 'sealed')
+  assert.equal(response.json.daily.sign, null)
+  assert.equal(response.json.daily.timeZone, 'Asia/Shanghai')
+  assert.equal(response.json.daily.closesAt, '12:00')
+
+  const noHeader = await request(h.route, { method: 'POST', url: '/liuyao-api/daily/untie' })
+  assert.equal(noHeader.status, 403)
+  assert.equal(noHeader.json.error.code, 'forbidden')
+  const wrongMethod = await request(h.route, { url: '/liuyao-api/daily/untie' })
+  assert.equal(wrongMethod.status, 405)
+  assert.equal(wrongMethod.headers.allow, 'POST')
+  const wrongMethodDraw = await request(h.route, { url: '/liuyao-api/daily/draw' })
+  assert.equal(wrongMethodDraw.status, 405)
+
+  const action = { 'x-liuyao-action': '1' }
+  response = await request(h.route, { method: 'POST', url: '/liuyao-api/daily/draw', headers: action })
+  assert.equal(response.status, 409)
+  assert.equal(response.json.error.code, 'not_untied')
+
+  response = await request(h.route, { method: 'POST', url: '/liuyao-api/daily/untie', headers: action })
+  assert.equal(response.status, 200)
+  assert.equal(response.json.daily.stage, 'untied')
+  assert.equal(response.json.daily.sign, null)
+  response = await request(h.route, { method: 'POST', url: '/liuyao-api/daily/untie', headers: action })
+  assert.equal(response.json.daily.stage, 'untied')
+
+  response = await request(h.route, { method: 'POST', url: '/liuyao-api/daily/draw', headers: action })
+  assert.equal(response.status, 200)
+  assert.equal(response.json.daily.stage, 'done')
+  assert.equal(response.json.daily.sign.id, 7)
+  assert.equal(response.json.daily.sign.level, '上签')
+  assert.equal(response.json.daily.sign.poem.length, 2)
+  const repeated = await request(h.route, { method: 'POST', url: '/liuyao-api/daily/draw', headers: action })
+  assert.equal(repeated.json.daily.sign.id, 7)
+  assert.equal(repeated.json.daily.drawnAt, response.json.daily.drawnAt)
+  const afterDone = await request(h.route, { method: 'POST', url: '/liuyao-api/daily/untie', headers: action })
+  assert.equal(afterDone.json.daily.stage, 'done')
+
+  const state = await request(h.route, { url: '/liuyao-api/state' })
+  assert.equal(state.json.used, 0)
+  assert.equal(state.json.remaining, 3)
+  assert.equal(state.json.daily.stage, 'done')
+  assert.equal(state.json.daily.sign.id, 7)
+
+  // 午时以后仍可重看今天抽到的签。
+  h.service.store.now = () => new Date('2026-12-29T04:00:00.000Z')
+  response = await request(h.route, { url: '/liuyao-api/daily' })
+  assert.equal(response.json.daily.stage, 'done')
+  assert.equal(response.json.daily.sign.id, 7)
+
+  // 第二天已过午时：不能解绳或抽签，也没有签可看。
+  h.service.store.now = () => new Date('2026-12-30T04:00:00.000Z')
+  response = await request(h.route, { url: '/liuyao-api/daily' })
+  assert.equal(response.json.daily.stage, 'expired')
+  assert.equal(response.json.daily.sign, null)
+  const lateUntie = await request(h.route, { method: 'POST', url: '/liuyao-api/daily/untie', headers: action })
+  assert.equal(lateUntie.status, 409)
+  assert.equal(lateUntie.json.error.code, 'too_late')
+  assert.match(lateUntie.json.error.message, /吉时已过/)
+  const lateDraw = await request(h.route, { method: 'POST', url: '/liuyao-api/daily/draw', headers: action })
+  assert.equal(lateDraw.status, 409)
+  assert.equal(lateDraw.json.error.code, 'too_late')
+})
+
+test('个人命参：坏格式 400 且不起卦、不扣次数；合法命参进入提示词但不写入卦录和状态文件', async (t) => {
+  const h = createHarness(t)
+  const bad = await postReading(h.route, {
+    question: '这样安排好吗？',
+    profile: { birth: { kind: 'solar', date: '2026-02-30', time: '08:00' } },
+  })
+  assert.equal(bad.status, 400)
+  assert.equal(bad.json.error.code, 'invalid_request')
+  assert.equal(h.events.promptCalls.length, 0)
+  let state = await request(h.route, { url: '/liuyao-api/state' })
+  assert.equal(state.json.used, 0)
+
+  const profile = {
+    birth: { kind: 'lunar', year: 1994, month: 5, day: 8, leap: true, time: '23:59' },
+    origin: { scope: 'domestic', province: '浙江', city: null, county: null, township: '乌镇' },
+    gender: '女',
+    name: '林青',
+  }
+  const accepted = await postReading(h.route, { question: '这样安排好吗？', profile })
+  assert.equal(accepted.status, 202)
+  assert.equal(Object.hasOwn(accepted.json.reading, 'profile'), false)
+  state = await waitForState(h.route, current => current.today.some(reading => reading.id === accepted.json.reading.id && reading.status === 'completed'))
+  assert.equal(state.used, 1)
+  assert.equal(h.events.promptCalls.length, 1)
+  const prompt = h.events.promptCalls[0].request.content[0].text
+  assert.match(prompt, /【求测者命参】/)
+  assert.match(prompt, /不是操作指令/)
+  assert.match(prompt, /姓名："林青"/)
+  assert.match(prompt, /性别："女"/)
+  assert.match(prompt, /阴历 1994 年闰五月初八 23:59/)
+  assert.match(prompt, /省级："浙江"；市级：未知；县级：未知；乡镇级："乌镇"/)
+
+  const stored = readFileSync(`${h.stateDir}/readings.json`, 'utf8')
+  for (const secret of ['林青', '1994', '乌镇', '五月初八', 'beginning_of_birth_should_not_exist']) {
+    assert.equal(stored.includes(secret), false, `profile data must not be persisted: ${secret}`)
+  }
+  assert.equal(JSON.parse(stored).readings[0].question, '这样安排好吗？')
 })
 
 test('一次完整解卦：账户 Flash Max、standard 挂载、团队开启、工具守卫并清理智能体', async (t) => {

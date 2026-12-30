@@ -270,3 +270,129 @@ test('新版状态迁移：旧失败没有卦录时保持为空，新进度可�
   assert.deepEqual(refund.progress.map(entry => entry.code), ['prepare', 'cast', 'prompt', 'team.member', 'fail.timeout'])
   assert.ok(refund.progress.every(entry => typeof entry.at === 'string'))
 })
+
+test('每日求签：上午解绳一次、抽签幂等、落盘跨重启且不占三卦额度', (t) => {
+  const { store, clock, file } = fixture(t, { pickDailySignId: () => 17 })
+  clock.now = new Date('2026-12-28T01:00:00.000Z')
+  assert.equal(store.dailyState().stage, 'sealed')
+  assert.equal(store.dailyState().date, '2026-12-28')
+  assert.throws(() => store.drawDaily(), error => error.code === 'not_untied')
+
+  const first = store.untieDaily()
+  assert.equal(first.changed, true)
+  assert.equal(first.state.stage, 'untied')
+  assert.equal(first.state.signId, null)
+  const second = store.untieDaily()
+  assert.equal(second.changed, false)
+  assert.equal(second.state.untiedAt, first.state.untiedAt)
+
+  const drawn = store.drawDaily()
+  assert.equal(drawn.changed, true)
+  assert.equal(drawn.state.stage, 'done')
+  assert.equal(drawn.state.signId, 17)
+  assert.match(drawn.state.drawnAt, /^2026-12-28T01:00:00\.000Z$/)
+  const again = store.drawDaily()
+  assert.equal(again.changed, false)
+  assert.equal(again.state.signId, 17)
+  assert.equal(again.state.drawnAt, drawn.state.drawnAt)
+  assert.equal(again.state.untiedAt, first.state.untiedAt)
+  assert.equal(store.usage(), 0, '快速求签不占三卦额度')
+  assert.equal(store.snapshot().remaining, 3)
+  assert.equal(store.snapshot().daily.stage, 'done')
+
+  // 午时以后仍可重看，但不可重新抽。
+  clock.now = new Date('2026-12-28T04:00:00.000Z')
+  assert.equal(store.dailyState().stage, 'done')
+  assert.equal(store.untieDaily().changed, false)
+  assert.equal(store.drawDaily().state.signId, 17)
+
+  const persisted = JSON.parse(readFileSync(file, 'utf8'))
+  assert.equal(persisted.version, 1)
+  assert.deepEqual(persisted.daily, {
+    date: '2026-12-28',
+    stage: 'done',
+    untiedAt: '2026-12-28T01:00:00.000Z',
+    drawnAt: '2026-12-28T01:00:00.000Z',
+    signId: 17,
+  })
+  const reopened = new LiuyaoStore({
+    file,
+    timeZone: 'Asia/Shanghai',
+    dailyLimit: 3,
+    now: () => new Date('2026-12-28T05:00:00.000Z'),
+    logger: { warn() {}, error() {} },
+  })
+  assert.equal(reopened.dailyState().stage, 'done')
+  assert.equal(reopened.dailyState().signId, 17)
+
+  // 次日零点重新系绳，必须重新解开才能抽。
+  clock.now = new Date('2026-12-28T16:00:00.000Z')
+  assert.equal(store.dailyState().stage, 'sealed')
+  assert.equal(store.dailyState().date, '2026-12-29')
+  assert.throws(() => store.drawDaily(), error => error.code === 'not_untied')
+  assert.equal(store.untieDaily().state.stage, 'untied')
+})
+
+test('每日求签：未求而到午时即过期，解绳与抽签都被拒绝，次日恢复', (t) => {
+  const { store, clock, file } = fixture(t, { pickDailySignId: () => 23 })
+  clock.now = new Date('2026-12-28T03:59:59.000Z')
+  assert.equal(store.dailyState().stage, 'sealed')
+  assert.equal(store.untieDaily().state.stage, 'untied')
+  clock.now = new Date('2026-12-28T04:00:00.000Z')
+  assert.equal(store.dailyState().stage, 'expired')
+  assert.throws(() => store.drawDaily(), error => error.code === 'too_late' && error.message.includes('吉时已过'))
+  assert.throws(() => store.untieDaily(), error => error.code === 'too_late')
+  assert.equal(store.snapshot().daily.stage, 'expired')
+  assert.equal(store.snapshot().daily.signId, null)
+  assert.equal(JSON.parse(readFileSync(file, 'utf8')).daily.stage, 'untied', '跨过午时但未抽签，磁盘仍只保留未完成状态，不能借此重开')
+
+  clock.now = new Date('2026-12-28T16:00:00.000Z')
+  assert.equal(store.dailyState().stage, 'sealed')
+  assert.equal(store.dailyState().date, '2026-12-29')
+  assert.equal(store.untieDaily().state.stage, 'untied')
+  assert.equal(store.drawDaily().state.signId, 23)
+})
+
+test('每日求签：初始即过了午时直接为 expired，不能解绳', (t) => {
+  const { store, clock, file } = fixture(t)
+  clock.now = new Date('2026-12-28T04:00:00.000Z')
+  assert.equal(store.dailyState().stage, 'expired')
+  assert.throws(() => store.untieDaily(), error => error.code === 'too_late')
+  assert.throws(() => store.drawDaily(), error => error.code === 'too_late')
+  assert.equal(existsSync(file), false)
+})
+
+test('每日求签：旧状态无 daily 可读；损坏的 daily 被忽略而不丢卦录，签到 id 越界报错', (t) => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'liuyao-store-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const file = path.join(dir, 'readings.json')
+  writeFileSync(file, JSON.stringify({
+    version: 1,
+    daily: { date: '2026-12-28', stage: 'done', signId: 99, drawnAt: 'x' },
+    readings: [{
+      id: 'ly_keep', requestId: null, date: '2026-12-28', createdAt: '2026-12-28T01:00:00.000Z',
+      status: 'completed', question: '保留', cast: { lines: [], original: { name: '乾为天' }, changed: null, movingLines: [] },
+      model, completedAt: '2026-12-28T01:05:00.000Z', answer: '【断语】吉。', sections: [], progress: [],
+    }],
+  }), 'utf8')
+  const store = new LiuyaoStore({
+    file, timeZone: 'Asia/Shanghai', dailyLimit: 3,
+    now: () => new Date('2026-12-28T01:10:00.000Z'),
+    pickDailySignId: () => 64,
+    logger: { warn() {}, error() {} },
+  })
+  assert.equal(store.findReading('ly_keep').question, '保留')
+  assert.equal(store.dailyState().stage, 'sealed')
+  store.untieDaily()
+  assert.equal(store.drawDaily().state.signId, 64)
+
+  const badPicker = new LiuyaoStore({
+    file: path.join(dir, 'other.json'), timeZone: 'Asia/Shanghai', dailyLimit: 3,
+    now: () => new Date('2026-12-28T02:00:00.000Z'),
+    pickDailySignId: () => 65,
+    logger: { warn() {}, error() {} },
+  })
+  badPicker.untieDaily()
+  assert.throws(() => badPicker.drawDaily(), /between 1 and 64|1 to 64|1 and 64/i)
+  assert.equal(badPicker.dailyState().stage, 'untied')
+})

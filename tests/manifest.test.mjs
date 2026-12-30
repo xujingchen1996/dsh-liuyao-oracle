@@ -13,7 +13,7 @@ test('package.json 清单、导出与文件列表完整', () => {
   assert.equal(pkg.name, '@local/dsh-liuyao-oracle')
   assert.equal(pkg.private, undefined)
   assert.equal(pkg.type, 'module')
-  assert.equal(pkg.version, '1.3.1')
+  assert.equal(pkg.version, '1.4.0')
   assert.equal(pkg.license, 'MIT')
   assert.equal(pkg.author, 'Jingchen Xu')
   assert.equal(pkg.engines.dsh, '^0.4.0-rc.1')
@@ -35,7 +35,7 @@ test('package.json 清单、导出与文件列表完整', () => {
   for (const required of ['index.js', 'client.js', 'lib', 'assets/coins', 'scripts/embed-coin-assets.mjs', 'cordis.patch.yml', 'locale/*.json', 'icon.svg', 'LICENSE', 'README.md']) {
     assert.ok(pkg.files.includes(required), `files must include ${required}`)
   }
-  for (const relative of ['index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'LICENSE', 'README.md', 'locale/zh.json', 'locale/en.json', 'lib/hexagrams.js', 'lib/store.js', 'lib/oracle.js', 'lib/http.js', 'lib/errors.js', 'scripts/embed-coin-assets.mjs']) {
+  for (const relative of ['index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'LICENSE', 'README.md', 'locale/zh.json', 'locale/en.json', 'lib/hexagrams.js', 'lib/store.js', 'lib/oracle.js', 'lib/http.js', 'lib/errors.js', 'lib/profile.js', 'lib/daily-signs.js', 'scripts/embed-coin-assets.mjs']) {
     assert.ok(existsSync(path.join(root, relative)), `missing ${relative}`)
   }
   assert.match(read('LICENSE'), /^MIT License\n\nCopyright \(c\) 2026 Jingchen Xu/)
@@ -74,6 +74,13 @@ test('插件管理元数据在中英文下都完整且不声明缺失的详情�
   assert.match(JSON.parse(read('locale/zh.json')).meta.description, /改选模型/)
   assert.match(JSON.parse(read('locale/zh.json')).meta.description, /通宝/)
   assert.match(JSON.parse(read('locale/zh.json')).meta.description, /落盘/)
+  assert.match(JSON.parse(read('locale/zh.json')).meta.description, /个人命参/)
+  assert.match(JSON.parse(read('locale/zh.json')).meta.description, /铃铛/)
+  assert.match(JSON.parse(read('locale/zh.json')).meta.description, /64 签/)
+  assert.match(JSON.parse(read('locale/zh.json')).meta.description, /不调用模型/)
+  assert.match(JSON.parse(read('locale/en.json')).meta.description, /personal context/i)
+  assert.match(JSON.parse(read('locale/en.json')).meta.description, /64-sign deck/i)
+  assert.match(JSON.parse(read('locale/en.json')).meta.description, /no model call/i)
   assert.doesNotMatch(JSON.parse(read('locale/zh.json')).meta.description, /龟甲/)
   assert.doesNotMatch(JSON.parse(read('locale/en.json')).meta.description, /tortoise/i)
   assert.match(JSON.parse(read('locale/en.json')).meta.description, /three readings per day/)
@@ -158,7 +165,7 @@ test('README 只链接存在的本地资源，并记录安装、数据与限制'
     if (/^[a-z]+:/i.test(target) || target.startsWith('#')) continue
     assert.ok(existsSync(path.resolve(root, target)), `README link target does not exist: ${target}`)
   }
-  for (const phrase of ['更多', '起卦问事', '智能体团队', '每日三卦', '不会渲染聊天输入框', '~/\.dsh/state/liuyao', '从 GitHub 安装', 'dsh plugin --profile web add github:xujingchen1996/dsh-liuyao-oracle', 'MIT']) {
+  for (const phrase of ['更多', '起卦问事', '智能体团队', '每日三卦', '不会渲染聊天输入框', '~/\.dsh/state/liuyao', '从 GitHub 安装', 'dsh plugin --profile web add github:xujingchen1996/dsh-liuyao-oracle', 'MIT', '个人命参', '每日快速求签', '本地原创 64 签', '不调用模型', '12:00:00', '1\.4\.0']) {
     assert.match(readme, new RegExp(phrase))
   }
   for (const match of readme.matchAll(/https?:\/\/[^\s)>"]+/g)) {

@@ -1,8 +1,8 @@
 {
   "name": "@local/dsh-liuyao-oracle",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "type": "module",
-  "description": "六爻占卜插件：血红金色八卦盘、可选拟真通宝落盘旋转卦仪与金属合成声、金色文言卦录、古旧金卷（正阅竖排/竖阅横排）与三签切换；隐藏后台解卦会话；默认账户 Flash Max 与团队协作，每日三卦。",
+  "description": "六爻占卜插件：血红金色八卦盘、可选拟真通宝落盘旋转卦仪与金属合成声；个人命参（天干地支/阴历/阳历生辰、祖籍至乡镇、性别与姓名可遮蔽）；右上角麻绳铃铛每日快速求签（午时前一次、惯性摆动、铃响、收绳开盒与窄卷轴）；古旧金卷双式阅卷；隐藏后台解卦会话；默认账户 Flash Max 与团队协作，每日三卦。",
   "license": "MIT",
   "author": "Jingchen Xu",
   "repository": {
@@ -45,7 +45,7 @@
     "README.md"
   ],
   "scripts": {
-    "check": "node --check index.js && node --check client.js && node --check lib/errors.js && node --check lib/hexagrams.js && node --check lib/store.js && node --check lib/oracle.js && node --check lib/http.js",
+    "check": "node --check index.js && node --check client.js && node --check lib/errors.js && node --check lib/hexagrams.js && node --check lib/store.js && node --check lib/oracle.js && node --check lib/http.js && node --check lib/profile.js && node --check lib/daily-signs.js",
     "test": "npm run check && node --test tests/*.test.mjs"
   },
   "dsh": {

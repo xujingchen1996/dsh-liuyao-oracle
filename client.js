@@ -235,6 +235,93 @@ window.__ModuleLoader__.load({
       'result.tabsAria': '今日卦签切换',
       'result.rule': '卦仪既毕，金卷自右向左而启；朱书竖排，列于其右。',
       'result.ruleDown': '卦仪既毕，金卷自上而下而启；朱书横排，列于卷中。',
+      'profile.title': "个人命参",
+      'profile.optional': "选填 · 随起卦提示词发送",
+      'profile.lead': "生辰三选一即可，均填到分钟（天干地支以四柱为主，可补分钟）；祖籍各级留空即记为未知，海外统称海外。",
+      'profile.birth': "生辰八字",
+      'profile.birthNone': "暂不填写",
+      'profile.birthGanzhi': "天干地支",
+      'profile.birthLunar': "阴历生日",
+      'profile.birthSolar': "阳历生日",
+      'profile.birthNoneHint': "不填生辰时，仅以所问之事与卦象推演。",
+      'profile.solarDate': "阳历日期",
+      'profile.time': "出生时间（时:分）",
+      'profile.timeHint': "请选择到分钟的时间。",
+      'profile.lunarYear': "阴历年",
+      'profile.lunarMonth': "阴历月",
+      'profile.lunarDay': "阴历日",
+      'profile.yearPlaceholder': "年份",
+      'profile.monthPlaceholder': "月份",
+      'profile.dayPlaceholder': "日期",
+      'profile.leap': "闰月",
+      'profile.lunarHint': "按您所知的阴历日期填写，系统不作历法换算。",
+      'profile.pillarYear': "年柱",
+      'profile.pillarMonth': "月柱",
+      'profile.pillarDay': "日柱",
+      'profile.pillarHour': "时柱",
+      'profile.choose': "请选择",
+      'profile.minute': "分钟",
+      'profile.minutePlaceholder': "可选",
+      'profile.ganzhiHint': "四柱均需选择；若记得出生分钟，可在末项补填（0–59）。",
+      'profile.origin': "祖籍",
+      'profile.originUnknown': "未知",
+      'profile.originDomestic': "国内",
+      'profile.originOverseas': "海外",
+      'profile.overseasHint': "海外不细分国家或地区，统一记为「海外」。",
+      'profile.province': "省级（省/直辖市）",
+      'profile.city': "市级（市/州/盟）",
+      'profile.county': "县级（区/县/旗）",
+      'profile.township': "乡镇级（乡/镇/街道）",
+      'profile.placeUnknown': "未知（可留空）",
+      'profile.originHint': "各级留空即记为「未知」；海外不细分。",
+      'profile.gender': "性别",
+      'profile.mask': "遮蔽（不填）",
+      'profile.maskedHint': "已遮蔽：此项不会发送，也不会进入提示词。",
+      'profile.genderPlaceholder': "请选择性别",
+      'profile.genderMale': "男",
+      'profile.genderFemale': "女",
+      'profile.genderOther': "其他",
+      'profile.name': "姓名",
+      'profile.namePlaceholder': "请填写姓名（最多 40 字）",
+      'profile.privacy': "选填。命参保存在本机浏览器，仅在主动起卦时随提示词发送给所选模型，并可能保留在 DSH 的隐藏推演会话中；本插件不写入卦签状态文件，快速求签不读取命参。",
+      'profile.error.solarDate': "请选择有效的阳历生日（1900 年起）。",
+      'profile.error.solarTime': "请填写阳历出生时间（时:分）。",
+      'profile.error.lunarDate': "请填写有效的阴历 1900–2100 年、月、日。",
+      'profile.error.lunarTime': "请填写阴历出生时间（时:分）。",
+      'profile.error.ganzhiPillars': "请完整选择年、月、日、时四柱。",
+      'profile.error.ganzhiMinute': "出生分钟需为 0–59 的整数，或留空。",
+      'profile.error.origin': "祖籍各级请控制在 40 字以内。",
+      'profile.error.gender': "请选择性别，或开启遮蔽。",
+      'profile.error.name': "请填写姓名（40 字以内），或开启遮蔽。",
+      'daily.title': "今日求签",
+      'daily.statusLoading': "读取中",
+      'daily.statusSealed': "红绳系",
+      'daily.statusDropping': "解绳中",
+      'daily.statusSwinging': "待铃停",
+      'daily.statusRetracting': "收绳中",
+      'daily.statusUntied': "待拉铃",
+      'daily.statusExpired': "吉时已过",
+      'daily.statusDone': "今日已签",
+      'daily.bellAria': "今日求签铃铛：{state}。点击可解绳或查看提示。",
+      'daily.bellUntiedAria': "今日求签铃铛：按住向左右拉起，松手后等铃停盒开。",
+      'daily.alreadyDone': "今日已求过签，明日请早。点盒内「解」可重阅今日运势。",
+      'daily.tooLate': "吉时已过，今日不可求运势。",
+      'daily.unsealedHint': "红绳已解。请在上午拉动铃铛；午时一过将重新系住，今日不可求。",
+      'daily.pullHint': "按住铃铛向左右拉起，松手后等铃停，盒盖自开。",
+      'daily.drawFailed': "求签未成，请再拉一次铃铛。",
+      'daily.untieFailed': "红绳未解，请稍后再点。",
+      'daily.unauthorized': "登录状态已失效，请刷新页面后重试。",
+      'daily.stateUnavailable': "尚未读到今日签况，请稍后再试。",
+      'daily.stampAria': "打开今日运势签卷",
+      'daily.stampChar': "解",
+      'daily.stampCaption': "今日运势",
+      'daily.scrollTitle': "今日运势签卷",
+      'daily.close': "收起今日运势卷",
+      'daily.scrollKicker': "今日签 · {date}",
+      'daily.readingLabel': "解",
+      'daily.yi': "宜",
+      'daily.ji': "忌",
+      'daily.disclaimer': "仅供传统文化与娱乐参考",
     }
 
     const en = {
@@ -436,6 +523,93 @@ window.__ModuleLoader__.load({
       'result.tabsAria': 'Switch between today’s readings',
       'result.rule': 'The rite is done. The golden scroll opens from right to left, its vermilion columns set vertically.',
       'result.ruleDown': 'The rite is done. The golden scroll opens from top to bottom, its ink-red lines set horizontally.',
+      'profile.title': "Personal context",
+      'profile.optional': "Optional · sent with a reading prompt",
+      'profile.lead': "Choose one birth form and enter it to the minute (for the four pillars, the minute is optional). Leave an ancestry level blank for “unknown”; overseas is kept simply as “Overseas”.",
+      'profile.birth': "Birth data",
+      'profile.birthNone': "Not set",
+      'profile.birthGanzhi': "Four pillars",
+      'profile.birthLunar': "Lunar date",
+      'profile.birthSolar': "Solar date",
+      'profile.birthNoneHint': "With no birth data, the reading relies only on your question and the hexagram.",
+      'profile.solarDate': "Solar date",
+      'profile.time': "Time (hour:minute)",
+      'profile.timeHint': "Choose a time precise to the minute.",
+      'profile.lunarYear': "Lunar year",
+      'profile.lunarMonth': "Lunar month",
+      'profile.lunarDay': "Lunar day",
+      'profile.yearPlaceholder': "Year",
+      'profile.monthPlaceholder': "Month",
+      'profile.dayPlaceholder': "Day",
+      'profile.leap': "Leap month",
+      'profile.lunarHint': "Enter the lunar date as you know it; no calendar conversion is applied.",
+      'profile.pillarYear': "Year pillar",
+      'profile.pillarMonth': "Month pillar",
+      'profile.pillarDay': "Day pillar",
+      'profile.pillarHour': "Hour pillar",
+      'profile.choose': "Choose",
+      'profile.minute': "Minute",
+      'profile.minutePlaceholder': "optional",
+      'profile.ganzhiHint': "Choose all four pillars; add the birth minute (0–59) if you know it.",
+      'profile.origin': "Ancestry",
+      'profile.originUnknown': "Unknown",
+      'profile.originDomestic': "In China",
+      'profile.originOverseas': "Overseas",
+      'profile.overseasHint': "Overseas is recorded simply as “Overseas”, without country or region details.",
+      'profile.province': "Province / municipality",
+      'profile.city': "City / prefecture",
+      'profile.county': "County / district",
+      'profile.township': "Township / town / street",
+      'profile.placeUnknown': "Unknown (blank)",
+      'profile.originHint': "Leave a level blank to record it as unknown.",
+      'profile.gender': "Gender",
+      'profile.mask': "Mask (omit)",
+      'profile.maskedHint': "Masked: this item is not sent and does not enter the prompt.",
+      'profile.genderPlaceholder': "Choose a gender",
+      'profile.genderMale': "Male",
+      'profile.genderFemale': "Female",
+      'profile.genderOther': "Other",
+      'profile.name': "Name",
+      'profile.namePlaceholder': "Your name (up to 40 characters)",
+      'profile.privacy': "Optional. Personal context is kept in this browser only; when you start a reading it is sent with the prompt to the chosen model and may remain in DSH’s hidden oracle session. The plugin does not store it in the reading state file, and the quick daily draw never reads it.",
+      'profile.error.solarDate': "Choose a valid solar birth date (from 1900).",
+      'profile.error.solarTime': "Enter the solar birth time (hour:minute).",
+      'profile.error.lunarDate': "Enter a valid lunar year (1900–2100), month and day.",
+      'profile.error.lunarTime': "Enter the lunar birth time (hour:minute).",
+      'profile.error.ganzhiPillars': "Choose all four pillars: year, month, day and hour.",
+      'profile.error.ganzhiMinute': "The birth minute must be an integer from 0 to 59, or blank.",
+      'profile.error.origin': "Keep each ancestry field within 40 characters.",
+      'profile.error.gender': "Choose a gender, or turn Mask on.",
+      'profile.error.name': "Enter a name of up to 40 characters, or turn Mask on.",
+      'daily.title': "Daily draw",
+      'daily.statusLoading': "Loading",
+      'daily.statusSealed': "Cord tied",
+      'daily.statusDropping': "Unfastening",
+      'daily.statusSwinging': "Wait for bell",
+      'daily.statusRetracting': "Retrieving cord",
+      'daily.statusUntied': "Pull the bell",
+      'daily.statusExpired': "Too late",
+      'daily.statusDone': "Drawn today",
+      'daily.bellAria': "Daily fortune bell: {state}. Click to untie or see a hint.",
+      'daily.bellUntiedAria': "Daily fortune bell: drag left or right, then release and wait for the bell to stop and the box to open.",
+      'daily.alreadyDone': "You have already drawn today’s sign. Come back tomorrow. Click “解” in the box to reread it.",
+      'daily.tooLate': "The auspicious hour has passed. Today’s fortune cannot be drawn.",
+      'daily.unsealedHint': "The red cord is untied. Pull the bell before noon; once noon passes it will be tied again and today’s draw will close.",
+      'daily.pullHint': "Drag the bell left or right and release. When it stops, the box opens.",
+      'daily.drawFailed': "The draw did not complete. Pull the bell once more.",
+      'daily.untieFailed': "The red cord did not come loose. Try again shortly.",
+      'daily.unauthorized': "Your session has expired. Refresh the page and sign in again.",
+      'daily.stateUnavailable': "Today’s bell state is not available yet. Please try again shortly.",
+      'daily.stampAria': "Open today’s fortune scroll",
+      'daily.stampChar': "解",
+      'daily.stampCaption': "Today’s sign",
+      'daily.scrollTitle': "Today’s fortune scroll",
+      'daily.close': "Close today’s fortune scroll",
+      'daily.scrollKicker': "今日签 · {date}",
+      'daily.readingLabel': "解",
+      'daily.yi': "宜",
+      'daily.ji': "忌",
+      'daily.disclaimer': "For cultural interest and entertainment only",
     }
 
     const SECTION_KEYS = {
@@ -581,6 +755,7 @@ window.__ModuleLoader__.load({
     const SOUND_STORAGE_KEY = 'dsh-liuyao:sound:v1'
     const COIN_STORAGE_KEY = 'dsh-liuyao:coin:v1'
     const SCROLL_MODE_STORAGE_KEY = 'dsh-liuyao:scroll-mode:v1'
+    const PROFILE_STORAGE_KEY = 'dsh-liuyao:profile:v1'
 
     function storageGet(key) {
       try { return window.localStorage.getItem(key) } catch { return null }
@@ -666,6 +841,281 @@ window.__ModuleLoader__.load({
       storageSet(SCROLL_MODE_STORAGE_KEY, mode === 'down' ? 'down' : 'classic')
     }
 
+    /* ---------- Personal context: form state, validation and request payload ---------- */
+    const PROFILE_STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸']
+    const PROFILE_BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥']
+    const PROFILE_JIAZI = Array.from({ length: 60 }, (_, index) => `${PROFILE_STEMS[index % 10]}${PROFILE_BRANCHES[index % 12]}`)
+    const PROFILE_LUNAR_MONTHS = ['正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '冬月', '腊月']
+    const PROFILE_LUNAR_DAYS = [
+      '初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
+      '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+      '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十',
+    ]
+    const PROFILE_GENDERS = ['男', '女', '其他']
+    const PROFILE_TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/
+    const PROFILE_CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/
+
+    function profileText(value) {
+      return typeof value === 'string' ? value : typeof value === 'number' && Number.isFinite(value) ? String(value) : ''
+    }
+
+    function defaultProfileForm() {
+      return {
+        mode: 'none',
+        solar: { date: '', time: '' },
+        lunar: { year: '', month: '', day: '', leap: false, time: '' },
+        ganzhi: { year: '', month: '', day: '', hour: '', minute: '' },
+        originScope: 'unknown',
+        origin: { province: '', city: '', county: '', township: '' },
+        maskGender: true,
+        gender: '',
+        maskName: true,
+        name: '',
+      }
+    }
+
+    function normalizeProfileForm(raw) {
+      const base = defaultProfileForm()
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base
+      if (['none', 'solar', 'lunar', 'ganzhi'].includes(raw.mode)) base.mode = raw.mode
+      const solar = raw.solar && typeof raw.solar === 'object' ? raw.solar : {}
+      const lunar = raw.lunar && typeof raw.lunar === 'object' ? raw.lunar : {}
+      const ganzhi = raw.ganzhi && typeof raw.ganzhi === 'object' ? raw.ganzhi : {}
+      const origin = raw.origin && typeof raw.origin === 'object' ? raw.origin : {}
+      base.solar = { date: profileText(solar.date).slice(0, 10), time: profileText(solar.time).slice(0, 5) }
+      base.lunar = {
+        year: profileText(lunar.year).slice(0, 4),
+        month: profileText(lunar.month).slice(0, 2),
+        day: profileText(lunar.day).slice(0, 2),
+        leap: lunar.leap === true,
+        time: profileText(lunar.time).slice(0, 5),
+      }
+      base.ganzhi = {
+        year: profileText(ganzhi.year).slice(0, 2),
+        month: profileText(ganzhi.month).slice(0, 2),
+        day: profileText(ganzhi.day).slice(0, 2),
+        hour: profileText(ganzhi.hour).slice(0, 2),
+        minute: profileText(ganzhi.minute).slice(0, 2),
+      }
+      if (['unknown', 'domestic', 'overseas'].includes(raw.originScope)) base.originScope = raw.originScope
+      base.origin = {
+        province: profileText(origin.province).slice(0, 60),
+        city: profileText(origin.city).slice(0, 60),
+        county: profileText(origin.county).slice(0, 60),
+        township: profileText(origin.township).slice(0, 60),
+      }
+      base.maskGender = raw.maskGender !== false
+      base.maskName = raw.maskName !== false
+      base.gender = PROFILE_GENDERS.includes(raw.gender) ? raw.gender : ''
+      base.name = profileText(raw.name).slice(0, 80)
+      return base
+    }
+
+    function validProfileSolarDate(value) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
+      if (match === null) return false
+      const year = Number(match[1]); const month = Number(match[2]); const day = Number(match[3])
+      if (year < 1900 || year > 2100) return false
+      const date = new Date(Date.UTC(year, month - 1, day))
+      return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+    }
+
+    function validProfileYear(value) {
+      return /^\d{4}$/.test(value) && Number(value) >= 1900 && Number(value) <= 2100
+    }
+
+    function profileFormErrors(input) {
+      const form = normalizeProfileForm(input)
+      const errors = []
+      if (form.mode === 'solar') {
+        if (!validProfileSolarDate(form.solar.date)) errors.push('solarDate')
+        if (!PROFILE_TIME.test(form.solar.time)) errors.push('solarTime')
+      } else if (form.mode === 'lunar') {
+        if (!validProfileYear(form.lunar.year) || !/^\d{1,2}$/.test(form.lunar.month) || Number(form.lunar.month) < 1 || Number(form.lunar.month) > 12
+          || !/^\d{1,2}$/.test(form.lunar.day) || Number(form.lunar.day) < 1 || Number(form.lunar.day) > 30) errors.push('lunarDate')
+        if (!PROFILE_TIME.test(form.lunar.time)) errors.push('lunarTime')
+      } else if (form.mode === 'ganzhi') {
+        if (![form.ganzhi.year, form.ganzhi.month, form.ganzhi.day, form.ganzhi.hour].every(value => PROFILE_JIAZI.includes(value))) errors.push('ganzhiPillars')
+        if (form.ganzhi.minute !== '' && (!/^\d{1,2}$/.test(form.ganzhi.minute) || Number(form.ganzhi.minute) > 59)) errors.push('ganzhiMinute')
+      }
+      if (form.originScope === 'domestic') {
+        if (Object.values(form.origin).some(value => value.trim().length > 40 || PROFILE_CONTROL.test(value))) errors.push('origin')
+      }
+      if (!form.maskGender && !PROFILE_GENDERS.includes(form.gender)) errors.push('gender')
+      if (!form.maskName) {
+        const name = form.name.trim()
+        if (name.length === 0 || name.length > 40 || PROFILE_CONTROL.test(name)) errors.push('name')
+      }
+      return errors
+    }
+
+    /** Keep only what is actually used and unmasked, so masked drafts are not left in localStorage. */
+    function sanitizeProfileForm(input) {
+      const form = normalizeProfileForm(input)
+      const clean = defaultProfileForm()
+      clean.mode = form.mode
+      if (form.mode === 'solar') clean.solar = { date: form.solar.date.trim(), time: form.solar.time.trim() }
+      if (form.mode === 'lunar') clean.lunar = { ...form.lunar, year: form.lunar.year.trim(), month: form.lunar.month.trim(), day: form.lunar.day.trim(), time: form.lunar.time.trim() }
+      if (form.mode === 'ganzhi') clean.ganzhi = {
+        year: form.ganzhi.year, month: form.ganzhi.month, day: form.ganzhi.day, hour: form.ganzhi.hour, minute: form.ganzhi.minute.trim(),
+      }
+      clean.originScope = form.originScope
+      if (form.originScope === 'domestic') {
+        clean.origin = {
+          province: form.origin.province.trim(),
+          city: form.origin.city.trim(),
+          county: form.origin.county.trim(),
+          township: form.origin.township.trim(),
+        }
+      }
+      clean.maskGender = form.maskGender
+      clean.maskName = form.maskName
+      clean.gender = form.maskGender ? '' : form.gender
+      clean.name = form.maskName ? '' : form.name.trim()
+      return clean
+    }
+
+    /** Build the request-only `profile`; null means every section is withheld. */
+    function buildProfilePayload(input) {
+      if (profileFormErrors(input).length > 0) return null
+      const form = sanitizeProfileForm(input)
+      let birth = null
+      if (form.mode === 'solar') birth = { kind: 'solar', date: form.solar.date, time: form.solar.time }
+      else if (form.mode === 'lunar') {
+        birth = {
+          kind: 'lunar',
+          year: Number(form.lunar.year),
+          month: Number(form.lunar.month),
+          day: Number(form.lunar.day),
+          leap: form.lunar.leap === true,
+          time: form.lunar.time,
+        }
+      } else if (form.mode === 'ganzhi') {
+        birth = {
+          kind: 'ganzhi',
+          year: form.ganzhi.year,
+          month: form.ganzhi.month,
+          day: form.ganzhi.day,
+          hour: form.ganzhi.hour,
+          minute: form.ganzhi.minute === '' ? null : Number(form.ganzhi.minute),
+        }
+      }
+      let origin = null
+      if (form.originScope === 'overseas') origin = { scope: 'overseas' }
+      else if (form.originScope === 'domestic') {
+        origin = {
+          scope: 'domestic',
+          province: form.origin.province || null,
+          city: form.origin.city || null,
+          county: form.origin.county || null,
+          township: form.origin.township || null,
+        }
+      }
+      const gender = form.maskGender ? null : form.gender
+      const name = form.maskName ? null : form.name
+      if (birth === null && origin === null && gender === null && name === null) return null
+      return { birth, origin, gender, name }
+    }
+
+    function readStoredProfileForm() {
+      const raw = storageGet(PROFILE_STORAGE_KEY)
+      if (raw === null) return defaultProfileForm()
+      try {
+        const form = normalizeProfileForm(JSON.parse(raw))
+        return profileFormErrors(form).length > 0 ? defaultProfileForm() : sanitizeProfileForm(form)
+      } catch {
+        return defaultProfileForm()
+      }
+    }
+
+    function writeStoredProfileForm(input) {
+      const form = sanitizeProfileForm(input)
+      storageSet(PROFILE_STORAGE_KEY, JSON.stringify(form))
+    }
+
+    /* ---------- Daily bell geometry helpers (pure, unit-testable) ---------- */
+    const DAILY_BELL = Object.freeze({
+      pivotX: 122,
+      pivotY: 30,
+      ropeLength: 142,
+      bellRadius: 25,
+      maxLeft: 1.39,
+      minPull: 0.2,
+      omega0: 4.8,
+      damping: 1.45,
+      maxRightFallback: 0.62,
+      rightInset: 6,
+    })
+
+    /** Maximum angle to the right before the bell touches the right edge of the panel. */
+    function dailyRightLimit(pivotScreenX, containerRight, ropeLength = DAILY_BELL.ropeLength, bellRadius = DAILY_BELL.bellRadius, rightInset = DAILY_BELL.rightInset) {
+      const room = containerRight - rightInset - bellRadius - pivotScreenX
+      if (!Number.isFinite(room) || room <= 0) return 0.12
+      const ratio = Math.max(0, Math.min(0.9, room / ropeLength))
+      return Math.min(DAILY_BELL.maxLeft, Math.max(0.12, Math.asin(ratio)))
+    }
+
+    function clampBellAngle(angle, rightLimit) {
+      return Math.max(-DAILY_BELL.maxLeft, Math.min(rightLimit, angle))
+    }
+
+    /** One semi-implicit Euler step of a damped pendulum, with elastic side limits. */
+    function stepBell(angle, omega, dt, rightLimit = DAILY_BELL.maxRightFallback, omega0 = DAILY_BELL.omega0, damping = DAILY_BELL.damping) {
+      const h = Math.max(0, Math.min(0.03, dt))
+      let nextOmega = omega + (-omega0 * omega0 * Math.sin(angle) - damping * omega) * h
+      let nextAngle = angle + nextOmega * h
+      let hit = null
+      if (nextAngle > rightLimit) {
+        nextAngle = rightLimit
+        if (nextOmega > 0) nextOmega = -nextOmega * 0.36
+        hit = 'right'
+      } else if (nextAngle < -DAILY_BELL.maxLeft) {
+        nextAngle = -DAILY_BELL.maxLeft
+        if (nextOmega < 0) nextOmega = -nextOmega * 0.36
+        hit = 'left'
+      }
+      return { angle: nextAngle, omega: nextOmega, hit }
+    }
+
+    function normalizeDailyState(value) {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+      return ['sealed', 'untied', 'expired', 'done'].includes(value.stage) ? value : null
+    }
+
+    function dailyBellPan(angle) {
+      const x = DAILY_BELL.pivotX + DAILY_BELL.ropeLength * Math.sin(angle)
+      return Math.max(-0.55, Math.min(0.55, (x - 92) / 120))
+    }
+
+    async function requestDaily(path, method = 'GET') {
+      let response
+      try {
+        response = await fetchWithTimeout(`${API}${path}`, {
+          method,
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: {
+            accept: 'application/json',
+            ...(method === 'GET' ? {} : { 'x-liuyao-action': '1' }),
+          },
+        }, 12000)
+      } catch (error) {
+        const failure = new Error('daily request failed')
+        failure.code = error && error.name === 'AbortError' ? 'timeout' : 'network'
+        throw failure
+      }
+      let payload = null
+      try { payload = await response.json() } catch { /* handled below */ }
+      if (!response.ok || payload === null || payload.ok !== true || normalizeDailyState(payload.daily) === null) {
+        const failure = new Error(payload && payload.error && typeof payload.error.message === 'string' ? payload.error.message : 'daily request rejected')
+        failure.code = payload && payload.error && typeof payload.error.code === 'string'
+          ? payload.error.code
+          : response.status === 401 ? 'unauthorized' : 'internal'
+        throw failure
+      }
+      return payload.daily
+    }
+
     /** Shared timing for the coin visual and the synthesized metal sound. */
     const RITUAL_TIMING = {
       durationMs: 1500,
@@ -689,6 +1139,7 @@ window.__ModuleLoader__.load({
     let ritualAudioContext = null
     let ritualAudioGraph = null
     let ritualSoundOn = true
+    let dailyBellHits = 0
     const ritualActiveSources = new Set()
 
     function audioRandom(seed) {
@@ -814,7 +1265,13 @@ window.__ModuleLoader__.load({
         [[157, 0.55, 0.24], [258, 0.42, 0.20], [402, 0.31, 0.16], [649, 0.22, 0.13], [988, 0.16, 0.11],
           [1750, 0.24, 0.35], [2640, 0.27, 0.32], [3760, 0.23, 0.26], [5250, 0.19, 0.21], [7140, 0.12, 0.17], [9510, 0.07, 0.13]],
       ].map((partials, index) => makeMetalBuffer(ctx, { duration: 0.86, partials, noise: 0.85, noiseDecay: 0.004, seed: 307 + index * 71 }))
-      ritualAudioGraph = { ctx, input, compressor, tick, impact, clack }
+      // A small hanging bronze bell: a warm fundamental with inharmonic upper partials shimmering over it.
+      const bell = [
+        [[698, 0.44, 1.05], [1396, 0.28, 0.74], [2094, 0.20, 0.46], [2792, 0.12, 0.29], [4050, 0.07, 0.17]],
+        [[784, 0.42, 1.0], [1568, 0.27, 0.70], [2352, 0.18, 0.44], [3136, 0.11, 0.27], [4560, 0.06, 0.16]],
+        [[740, 0.44, 1.08], [1480, 0.28, 0.76], [2220, 0.19, 0.47], [2960, 0.12, 0.30], [4180, 0.07, 0.18]],
+      ].map((partials, index) => makeMetalBuffer(ctx, { duration: 1.28, partials, noise: 0.14, noiseDecay: 0.0014, seed: 509 + index * 43 }))
+      ritualAudioGraph = { ctx, input, compressor, tick, impact, clack, bell }
       return ritualAudioGraph
     }
 
@@ -884,6 +1341,23 @@ window.__ModuleLoader__.load({
         } catch { /* already ended or not started */ }
       }
       ritualActiveSources.clear()
+    }
+
+    /** Ring the hanging bell. `strength` ranges from a light tap (~0.2) to a full swing (~0.8). */
+    function playBell(enabled, strength = 0.25, pan = 0) {
+      if (enabled !== true) return
+      const ctx = ritualAudio()
+      if (ctx === null) return
+      try {
+        if (ctx.state === 'suspended') void ctx.resume()
+        const graph = ensureRitualAudioGraph(ctx)
+        setRitualSoundEnabled(true)
+        dailyBellHits = (dailyBellHits + 1) % 9973
+        const buffer = graph.bell[(dailyBellHits + Math.round(Math.max(0, strength) * 17)) % graph.bell.length]
+        const level = 0.055 + Math.max(0, Math.min(1, strength)) * 0.43
+        const rate = 0.965 + ((dailyBellHits * 13) % 9) * 0.008
+        scheduleMetalHit(ctx, graph, buffer, ctx.currentTime + 0.004, level, rate, pan)
+      } catch { /* sound is optional */ }
     }
 
     /**
@@ -2010,7 +2484,227 @@ window.__ModuleLoader__.load({
       })
     }
 
-    function SettingsForm({ t, options, current, limits, soundEnabled, coinId, onSave, onCancel }) {
+    function ProfileSettingsFields({ t, form, onChange }) {
+      const maxYear = Math.max(1900, Math.min(2100, new Date().getFullYear()))
+      const setSolar = patch => onChange({ ...form, solar: { ...form.solar, ...patch } })
+      const setLunar = patch => onChange({ ...form, lunar: { ...form.lunar, ...patch } })
+      const setGanzhi = patch => onChange({ ...form, ganzhi: { ...form.ganzhi, ...patch } })
+      const setOrigin = patch => onChange({ ...form, origin: { ...form.origin, ...patch } })
+      const modes = [
+        ['none', 'profile.birthNone'],
+        ['ganzhi', 'profile.birthGanzhi'],
+        ['lunar', 'profile.birthLunar'],
+        ['solar', 'profile.birthSolar'],
+      ]
+      const scopes = [
+        ['unknown', 'profile.originUnknown'],
+        ['domestic', 'profile.originDomestic'],
+        ['overseas', 'profile.originOverseas'],
+      ]
+      const field = (labelKey, input) => h('label', { className: 'ly-profile-field' },
+        h('span', { className: 'ly-profile-field-label' }, t(labelKey)),
+        input,
+      )
+      const pillars = [
+        ['year', 'profile.pillarYear'],
+        ['month', 'profile.pillarMonth'],
+        ['day', 'profile.pillarDay'],
+        ['hour', 'profile.pillarHour'],
+      ]
+      return h('fieldset', { className: 'ly-profile' },
+        h('legend', { className: 'ly-profile-title' },
+          h('span', null, t('profile.title')),
+          h('small', null, t('profile.optional')),
+        ),
+        h('p', { className: 'ly-profile-lead' }, t('profile.lead')),
+        h('div', { className: 'ly-setting' },
+          h('span', { className: 'ly-setting-label' }, t('profile.birth')),
+          h('div', { className: 'ly-segmented ly-segmented--wrap', role: 'group', 'aria-label': t('profile.birth') },
+            modes.map(([value, labelKey]) => h('button', {
+              key: value,
+              type: 'button',
+              className: `ly-segment${form.mode === value ? ' is-active' : ''}`,
+              'aria-pressed': form.mode === value,
+              onClick: () => onChange({ ...form, mode: value }),
+            }, t(labelKey))),
+          ),
+          form.mode === 'none' ? h('p', { className: 'ly-setting-hint' }, t('profile.birthNoneHint')) : null,
+          form.mode === 'solar' ? h(React.Fragment, null,
+            h('div', { className: 'ly-profile-grid' },
+              field('profile.solarDate', h('input', {
+                type: 'date',
+                className: 'ly-input',
+                min: '1900-01-01',
+                max: `${maxYear}-12-31`,
+                value: form.solar.date,
+                onChange: event => setSolar({ date: event.target.value }),
+              })),
+              field('profile.time', h('input', {
+                type: 'time',
+                className: 'ly-input',
+                step: 60,
+                value: form.solar.time,
+                onChange: event => setSolar({ time: event.target.value }),
+              })),
+            ),
+            h('p', { className: 'ly-setting-hint' }, t('profile.timeHint')),
+          ) : null,
+          form.mode === 'lunar' ? h(React.Fragment, null,
+            h('div', { className: 'ly-profile-grid ly-profile-grid--lunar' },
+              field('profile.lunarYear', h('input', {
+                type: 'number',
+                className: 'ly-input',
+                inputMode: 'numeric',
+                min: 1900,
+                max: maxYear,
+                step: 1,
+                placeholder: t('profile.yearPlaceholder'),
+                value: form.lunar.year,
+                onChange: event => setLunar({ year: event.target.value }),
+              })),
+              field('profile.lunarMonth', h('select', {
+                className: 'ly-select ly-select--compact',
+                value: form.lunar.month,
+                onChange: event => setLunar({ month: event.target.value }),
+              },
+                h('option', { value: '' }, t('profile.monthPlaceholder')),
+                PROFILE_LUNAR_MONTHS.map((name, index) => h('option', { key: name, value: String(index + 1) }, name)),
+              )),
+              field('profile.lunarDay', h('select', {
+                className: 'ly-select ly-select--compact',
+                value: form.lunar.day,
+                onChange: event => setLunar({ day: event.target.value }),
+              },
+                h('option', { value: '' }, t('profile.dayPlaceholder')),
+                PROFILE_LUNAR_DAYS.map((name, index) => h('option', { key: name, value: String(index + 1) }, name)),
+              )),
+              field('profile.time', h('input', {
+                type: 'time',
+                className: 'ly-input',
+                step: 60,
+                value: form.lunar.time,
+                onChange: event => setLunar({ time: event.target.value }),
+              })),
+            ),
+            h('label', { className: 'ly-profile-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: form.lunar.leap,
+                onChange: event => setLunar({ leap: event.target.checked }),
+              }),
+              h('span', null, t('profile.leap')),
+            ),
+            h('p', { className: 'ly-setting-hint' }, t('profile.lunarHint')),
+          ) : null,
+          form.mode === 'ganzhi' ? h(React.Fragment, null,
+            h('div', { className: 'ly-profile-grid ly-profile-grid--pillars' },
+              pillars.map(([key, labelKey]) => h(React.Fragment, { key },
+                field(labelKey, h('select', {
+                  className: 'ly-select ly-select--compact',
+                  value: form.ganzhi[key],
+                  onChange: event => setGanzhi({ [key]: event.target.value }),
+                },
+                  h('option', { value: '' }, t('profile.choose')),
+                  PROFILE_JIAZI.map(name => h('option', { key: name, value: name }, name)),
+                )),
+              )),
+              field('profile.minute', h('input', {
+                type: 'number',
+                className: 'ly-input',
+                inputMode: 'numeric',
+                min: 0,
+                max: 59,
+                step: 1,
+                placeholder: t('profile.minutePlaceholder'),
+                value: form.ganzhi.minute,
+                onChange: event => setGanzhi({ minute: event.target.value }),
+              })),
+            ),
+            h('p', { className: 'ly-setting-hint' }, t('profile.ganzhiHint')),
+          ) : null,
+        ),
+        h('div', { className: 'ly-setting' },
+          h('span', { className: 'ly-setting-label' }, t('profile.origin')),
+          h('div', { className: 'ly-segmented ly-segmented--wrap', role: 'group', 'aria-label': t('profile.origin') },
+            scopes.map(([value, labelKey]) => h('button', {
+              key: value,
+              type: 'button',
+              className: `ly-segment${form.originScope === value ? ' is-active' : ''}`,
+              'aria-pressed': form.originScope === value,
+              onClick: () => onChange({ ...form, originScope: value }),
+            }, t(labelKey))),
+          ),
+          form.originScope === 'overseas' ? h('p', { className: 'ly-setting-hint' }, t('profile.overseasHint')) : null,
+          form.originScope === 'domestic' ? h(React.Fragment, null,
+            h('div', { className: 'ly-profile-grid ly-profile-grid--places' },
+              field('profile.province', h('input', {
+                type: 'text', className: 'ly-input', maxLength: 40, placeholder: t('profile.placeUnknown'),
+                autoComplete: 'off', value: form.origin.province, onChange: event => setOrigin({ province: event.target.value }),
+              })),
+              field('profile.city', h('input', {
+                type: 'text', className: 'ly-input', maxLength: 40, placeholder: t('profile.placeUnknown'),
+                autoComplete: 'off', value: form.origin.city, onChange: event => setOrigin({ city: event.target.value }),
+              })),
+              field('profile.county', h('input', {
+                type: 'text', className: 'ly-input', maxLength: 40, placeholder: t('profile.placeUnknown'),
+                autoComplete: 'off', value: form.origin.county, onChange: event => setOrigin({ county: event.target.value }),
+              })),
+              field('profile.township', h('input', {
+                type: 'text', className: 'ly-input', maxLength: 40, placeholder: t('profile.placeUnknown'),
+                autoComplete: 'off', value: form.origin.township, onChange: event => setOrigin({ township: event.target.value }),
+              })),
+            ),
+            h('p', { className: 'ly-setting-hint' }, t('profile.originHint')),
+          ) : null,
+        ),
+        h('div', { className: 'ly-profile-person' },
+          h('div', { className: 'ly-profile-person-head' },
+            h('span', { className: 'ly-setting-label' }, t('profile.gender')),
+            h('label', { className: 'ly-mask-toggle' },
+              h('input', {
+                type: 'checkbox', checked: form.maskGender,
+                onChange: event => onChange({ ...form, maskGender: event.target.checked }),
+              }),
+              h('span', { className: 'ly-mask-track', 'aria-hidden': 'true' }, h('i', null)),
+              h('span', null, t('profile.mask')),
+            ),
+          ),
+          form.maskGender
+            ? h('p', { className: 'ly-setting-hint' }, t('profile.maskedHint'))
+            : h('select', {
+              className: 'ly-select ly-select--compact ly-profile-gender',
+              value: form.gender,
+              onChange: event => onChange({ ...form, gender: event.target.value }),
+            },
+              h('option', { value: '' }, t('profile.genderPlaceholder')),
+              PROFILE_GENDERS.map(value => h('option', { key: value, value }, t(value === '男' ? 'profile.genderMale' : value === '女' ? 'profile.genderFemale' : 'profile.genderOther'))),
+            ),
+        ),
+        h('div', { className: 'ly-profile-person' },
+          h('div', { className: 'ly-profile-person-head' },
+            h('span', { className: 'ly-setting-label' }, t('profile.name')),
+            h('label', { className: 'ly-mask-toggle' },
+              h('input', {
+                type: 'checkbox', checked: form.maskName,
+                onChange: event => onChange({ ...form, maskName: event.target.checked }),
+              }),
+              h('span', { className: 'ly-mask-track', 'aria-hidden': 'true' }, h('i', null)),
+              h('span', null, t('profile.mask')),
+            ),
+          ),
+          form.maskName
+            ? h('p', { className: 'ly-setting-hint' }, t('profile.maskedHint'))
+            : h('input', {
+              type: 'text', className: 'ly-input ly-profile-name', maxLength: 40, autoComplete: 'off',
+              placeholder: t('profile.namePlaceholder'), value: form.name,
+              onChange: event => onChange({ ...form, name: event.target.value }),
+            }),
+        ),
+        h('p', { className: 'ly-profile-privacy' }, t('profile.privacy')),
+      )
+    }
+
+    function SettingsForm({ t, options, current, limits, soundEnabled, coinId, profile, onSave, onCancel }) {
       const entries = Array.isArray(options.models) ? options.models : []
       const initialEntry = findModelEntry(entries, current)
         || findModelEntry(entries, options.defaultSelection)
@@ -2021,6 +2715,8 @@ window.__ModuleLoader__.load({
       const [team, setTeam] = useState(current.team !== false)
       const [sound, setSound] = useState(soundEnabled === true)
       const [coin, setCoin] = useState(() => coinStyleOf(coinId).id)
+      const [profileForm, setProfileForm] = useState(() => sanitizeProfileForm(profile || defaultProfileForm()))
+      const [profileError, setProfileError] = useState(null)
       const modelId = useId()
       const effortId = useId()
       const selectedCoin = coinStyleOf(coin)
@@ -2046,6 +2742,12 @@ window.__ModuleLoader__.load({
       const timeoutMinutes = Math.max(1, Math.round((Number.isFinite(limits?.runTimeoutMs) ? limits.runTimeoutMs : 1800000) / 60000))
       const submit = (event) => {
         if (event && typeof event.preventDefault === 'function') event.preventDefault()
+        const errors = profileFormErrors(profileForm)
+        if (errors.length > 0) {
+          setProfileError([...new Set(errors)].map(code => t(`profile.error.${code}`)).join(' '))
+          return
+        }
+        setProfileError(null)
         onSave({
           selection: {
             provider: selectedEntry.provider,
@@ -2056,6 +2758,7 @@ window.__ModuleLoader__.load({
           },
           soundEnabled: sound,
           coinId: coin,
+          profile: sanitizeProfileForm(profileForm),
         })
       }
       const restoreDefaults = () => {
@@ -2067,6 +2770,8 @@ window.__ModuleLoader__.load({
       }
       return h('form', { className: 'ly-settings-form', onSubmit: submit, noValidate: true },
         h('p', { className: 'ly-settings-sub' }, t('settings.subtitle')),
+        h(ProfileSettingsFields, { t, form: profileForm, onChange: (next) => { setProfileForm(next); if (profileError !== null) setProfileError(null) } }),
+        profileError !== null ? h('p', { className: 'ly-profile-error', role: 'alert' }, profileError) : null,
         h('div', { className: 'ly-setting' },
           h('label', { className: 'ly-setting-label', htmlFor: modelId }, t('settings.model')),
           h('select', {
@@ -2187,7 +2892,7 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function SettingsModal({ Portal, t, options, loading, error, current, limits, soundEnabled, coinId, onClose, onRetry, onSave }) {
+    function SettingsModal({ Portal, t, options, loading, error, current, limits, soundEnabled, coinId, profile, onClose, onRetry, onSave }) {
       const titleId = useId()
       return h(Dialog, { Portal, onClose, labelledBy: titleId, variant: 'settings', busy: false },
         h('div', { className: 'ly-modal-head' },
@@ -2218,6 +2923,7 @@ window.__ModuleLoader__.load({
               limits: limits || options.limits,
               soundEnabled,
               coinId,
+              profile,
               onSave,
               onCancel: onClose,
             })
@@ -2403,6 +3109,742 @@ window.__ModuleLoader__.load({
       )
     }
 
+    function BellGlyph({ gradientId }) {
+      return h('svg', { className: 'ly-daily-bell-glyph', viewBox: '0 0 64 74', 'aria-hidden': 'true', focusable: 'false' },
+        h('defs', null,
+          h('linearGradient', { id: gradientId, x1: '0', y1: '0', x2: '1', y2: '1' },
+            h('stop', { offset: '0%', stopColor: '#fff1bd' }),
+            h('stop', { offset: '28%', stopColor: '#d8a54a' }),
+            h('stop', { offset: '56%', stopColor: '#996222' }),
+            h('stop', { offset: '78%', stopColor: '#e2b35a' }),
+            h('stop', { offset: '100%', stopColor: '#6b3d14' }),
+          ),
+        ),
+        h('circle', { cx: 32, cy: 7, r: 4.4, fill: 'none', stroke: '#d8a650', strokeWidth: 2.4 }),
+        h('path', { d: 'M24 22 C24 16 40 16 40 22 L39 26 L25 26 Z', fill: `url(#${gradientId})`, stroke: '#4a2b12', strokeWidth: 1.2 }),
+        h('path', { d: 'M23 26 C18 36 18 47 13 55 C11 59 14 62 18 62 L46 62 C50 62 53 59 51 55 C46 47 46 36 41 26 Z', fill: `url(#${gradientId})`, stroke: '#4a2b12', strokeWidth: 1.6, strokeLinejoin: 'round' }),
+        h('path', { d: 'M27 29 C23 38 23 47 20 55', fill: 'none', stroke: 'rgba(255,245,200,.62)', strokeWidth: 2, strokeLinecap: 'round' }),
+        h('path', { d: 'M21 44 C27 47 37 47 43 44', fill: 'none', stroke: 'rgba(72,38,10,.62)', strokeWidth: 1.2 }),
+        h('path', { d: 'M18 56 C25 60 39 60 46 56', fill: 'none', stroke: 'rgba(72,38,10,.55)', strokeWidth: 1.1 }),
+        h('path', { d: 'M32 43 L35 48 L32 53 L29 48 Z', fill: 'rgba(255,231,166,.48)', stroke: 'rgba(76,42,12,.5)', strokeWidth: 0.8 }),
+        h('path', { d: 'M32 62 L32 67', stroke: '#6f451d', strokeWidth: 2.4, strokeLinecap: 'round' }),
+        h('circle', { cx: 32, cy: 69, r: 3.6, fill: '#8f5b24', stroke: '#3e220d', strokeWidth: 1 }),
+      )
+    }
+
+    function DailyScroll({ t, sign, date, scrollRef, closeRef, onClose }) {
+      return h('div', {
+        className: 'ly-daily-scroll',
+        role: 'dialog',
+        'aria-modal': 'false',
+        'aria-label': t('daily.scrollTitle'),
+        tabIndex: -1,
+        ref: scrollRef,
+        'data-daily-scroll': '',
+        onPointerDown: event => event.stopPropagation(),
+      },
+        h('div', { className: 'ly-daily-scroll-rod ly-daily-scroll-rod--top', 'aria-hidden': 'true' }),
+        h('div', { className: 'ly-daily-scroll-paper' },
+          h('button', {
+            type: 'button',
+            className: 'ly-daily-scroll-close',
+            'aria-label': t('daily.close'),
+            ref: closeRef,
+            onClick: onClose,
+          }, '×'),
+          h('div', { className: 'ly-daily-scroll-flow', lang: 'zh-CN' },
+            h('div', { className: 'ly-ds-head' },
+              h('span', { className: 'ly-ds-kicker' }, t('daily.scrollKicker', { date })),
+              h('h3', { className: 'ly-ds-title' }, sign.title),
+              h('span', { className: 'ly-ds-level' }, `${sign.level} · ${sign.keyword}`),
+            ),
+            h('p', { className: 'ly-ds-poem' }, sign.poem[0], h('br'), sign.poem[1]),
+            h('p', { className: 'ly-ds-reading' }, h('span', { className: 'ly-ds-label' }, t('daily.readingLabel')), sign.reading),
+            h('p', { className: 'ly-ds-advice' }, h('span', { className: 'ly-ds-label' }, t('daily.yi')), sign.yi.join(' · ')),
+            h('p', { className: 'ly-ds-advice' }, h('span', { className: 'ly-ds-label' }, t('daily.ji')), sign.ji.join(' · ')),
+            h('p', { className: 'ly-ds-foot' }, t('daily.disclaimer')),
+          ),
+        ),
+        h('div', { className: 'ly-daily-scroll-rod ly-daily-scroll-rod--bottom', 'aria-hidden': 'true' }),
+      )
+    }
+
+    function DailyBell({ t, soundEnabled, initialDaily }) {
+      const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+      const seed = normalizeDailyState(initialDaily)
+      const [daily, setDaily] = useState(seed)
+      const [phase, setPhase] = useState('idle')
+      const [angle, setAngle] = useState(0)
+      const [ropeScale, setRopeScale] = useState(1)
+      const [boxOpen, setBoxOpen] = useState(seed !== null && seed.stage === 'done')
+      const [note, setNote] = useState(null)
+      const [scrollOpen, setScrollOpen] = useState(false)
+      const [untying, setUntying] = useState(false)
+      const rootRef = useRef(null)
+      const rigRef = useRef(null)
+      const stampRef = useRef(null)
+      const scrollRef = useRef(null)
+      const closeRef = useRef(null)
+      const mountedRef = useRef(true)
+      const soundRef = useRef(soundEnabled === true)
+      const tRef = useRef(t)
+      const phaseRef = useRef('idle')
+      const dailyRef = useRef(daily)
+      const angleRef = useRef(0)
+      const omegaRef = useRef(0)
+      const ropeScaleRef = useRef(1)
+      const rafRef = useRef(null)
+      const dragRef = useRef(null)
+      const pendingDrawRef = useRef(null)
+      const noteTimerRef = useRef(null)
+      const untieBusyRef = useRef(false)
+      soundRef.current = soundEnabled === true
+      tRef.current = t
+
+      const updatePhase = (next) => {
+        phaseRef.current = next
+        setPhase(next)
+      }
+      const clearNoteTimer = () => {
+        if (noteTimerRef.current !== null) {
+          window.clearTimeout(noteTimerRef.current)
+          noteTimerRef.current = null
+        }
+      }
+      const showNote = (text) => {
+        if (!mountedRef.current) return
+        clearNoteTimer()
+        setNote({ text, id: Date.now() + Math.floor(Math.random() * 1000) })
+        noteTimerRef.current = window.setTimeout(() => {
+          noteTimerRef.current = null
+          if (mountedRef.current) setNote(null)
+        }, 6200)
+      }
+      const hideNote = () => {
+        clearNoteTimer()
+        setNote(null)
+      }
+      const panelRight = () => {
+        const root = rootRef.current
+        const panel = root && typeof root.closest === 'function' ? root.closest('.ly-root') : null
+        if (panel) return panel.getBoundingClientRect().right
+        return window.innerWidth
+      }
+      const stopRaf = () => {
+        if (rafRef.current !== null) {
+          window.cancelAnimationFrame(rafRef.current)
+          rafRef.current = null
+        }
+      }
+      const applyDaily = (input, { notify = false } = {}) => {
+        const next = normalizeDailyState(input)
+        if (next === null) return
+        const previous = dailyRef.current
+        dailyRef.current = next
+        setDaily(next)
+        if (previous !== null && previous.date !== next.date) {
+          setScrollOpen(false)
+          angleRef.current = 0
+          omegaRef.current = 0
+          setAngle(0)
+          ropeScaleRef.current = 1
+          setRopeScale(1)
+          pendingDrawRef.current = null
+        }
+        if (next.stage === 'done') {
+          setBoxOpen(true)
+        } else {
+          setBoxOpen(false)
+          setScrollOpen(false)
+        }
+        if (notify && phaseRef.current === 'idle' && previous !== null && previous.stage === 'untied' && next.stage === 'expired') {
+          showNote(tRef.current('daily.tooLate'))
+        }
+      }
+      const refreshDaily = async ({ notify = true, force = false } = {}) => {
+        if (!mountedRef.current) return
+        if (!force && phaseRef.current !== 'idle') return
+        try {
+          const next = await requestDaily('/daily', 'GET')
+          if (!mountedRef.current) return
+          // A late poll (including the initial one) must never clobber a gesture or draw in progress.
+          if (phaseRef.current !== 'idle') return
+          applyDaily(next, { notify })
+        } catch { /* polling stays quiet; direct actions report their own error */ }
+      }
+      const finishRetract = () => {
+        stopRaf()
+        ropeScaleRef.current = 1
+        setRopeScale(1)
+        pendingDrawRef.current = null
+        setBoxOpen(true)
+        updatePhase('idle')
+      }
+      const beginRetract = () => {
+        stopRaf()
+        angleRef.current = 0
+        omegaRef.current = 0
+        setAngle(0)
+        updatePhase('retracting')
+        if (prefersReducedMotion()) {
+          setBoxOpen(true)
+          if (mountedRef.current) finishRetract()
+          return
+        }
+        const startedAt = performance.now()
+        const duration = 820
+        const tick = (now) => {
+          if (!mountedRef.current) return
+          const progress = Math.min(1, (now - startedAt) / duration)
+          const eased = progress < 0.5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2
+          const nextScale = 1 - eased
+          ropeScaleRef.current = nextScale
+          setRopeScale(nextScale)
+          if (progress > 0.62) setBoxOpen(true)
+          if (progress < 1) {
+            rafRef.current = window.requestAnimationFrame(tick)
+          } else {
+            rafRef.current = null
+            finishRetract()
+          }
+        }
+        rafRef.current = window.requestAnimationFrame(tick)
+      }
+      const handleDrawError = (error) => {
+        stopRaf()
+        angleRef.current = 0
+        omegaRef.current = 0
+        setAngle(0)
+        ropeScaleRef.current = 1
+        setRopeScale(1)
+        pendingDrawRef.current = null
+        updatePhase('idle')
+        const code = error && typeof error.code === 'string' ? error.code : 'internal'
+        if (code === 'too_late') {
+          const previous = dailyRef.current
+          if (previous !== null) {
+            const expired = { ...previous, stage: 'expired', sign: null }
+            dailyRef.current = expired
+            setDaily(expired)
+          }
+          setBoxOpen(false)
+          setScrollOpen(false)
+          showNote(tRef.current('daily.tooLate'))
+          void refreshDaily({ notify: false, force: true })
+        } else if (code === 'unauthorized') {
+          showNote(tRef.current('daily.unauthorized'))
+        } else {
+          showNote(tRef.current('daily.drawFailed'))
+        }
+      }
+      const requestDailyDraw = () => {
+        pendingDrawRef.current = { state: 'pending' }
+        requestDaily('/daily/draw', 'POST').then((next) => {
+          if (!mountedRef.current) return
+          if (pendingDrawRef.current === null) return
+          pendingDrawRef.current = { state: 'success', daily: next }
+          dailyRef.current = next
+          setDaily(next)
+          if (phaseRef.current === 'awaiting') beginRetract()
+        }).catch((error) => {
+          if (!mountedRef.current) return
+          if (pendingDrawRef.current === null) return
+          pendingDrawRef.current = { state: 'error', error }
+          if (phaseRef.current === 'awaiting') handleDrawError(error)
+        })
+      }
+      const finishSwing = () => {
+        stopRaf()
+        angleRef.current = 0
+        omegaRef.current = 0
+        setAngle(0)
+        const pending = pendingDrawRef.current
+        if (pending === null) {
+          updatePhase('idle')
+          return
+        }
+        if (pending.state === 'success') {
+          beginRetract()
+          return
+        }
+        if (pending.state === 'error') {
+          handleDrawError(pending.error)
+          return
+        }
+        updatePhase('awaiting')
+      }
+      const beginSwing = ({ startAngle, startOmega, rightLimit }) => {
+        stopRaf()
+        angleRef.current = clampBellAngle(startAngle, rightLimit)
+        omegaRef.current = Math.max(-7.5, Math.min(7.5, startOmega))
+        setAngle(angleRef.current)
+        updatePhase('swinging')
+        if (prefersReducedMotion()) {
+          angleRef.current = 0
+          omegaRef.current = 0
+          setAngle(0)
+          finishSwing()
+          return
+        }
+        const state = { last: performance.now(), elapsed: 0, quiet: 0, lastRing: performance.now() + 120, lastHitRing: 0 }
+        const tick = (now) => {
+          if (!mountedRef.current) return
+          const dt = Math.min(0.034, Math.max(0.001, (now - state.last) / 1000))
+          state.last = now
+          state.elapsed += dt
+          let hit = null
+          for (let step = 0; step < 2; step += 1) {
+            const result = stepBell(angleRef.current, omegaRef.current, dt / 2, rightLimit)
+            angleRef.current = result.angle
+            omegaRef.current = result.omega
+            if (result.hit !== null) hit = result.hit
+          }
+          setAngle(angleRef.current)
+          const speed = Math.abs(omegaRef.current)
+          if (now - state.lastRing > 150 && speed > 0.3) {
+            state.lastRing = now
+            playBell(soundRef.current, Math.max(0.14, Math.min(0.62, speed / 5.5 + 0.12)), dailyBellPan(angleRef.current))
+          }
+          if (hit !== null && now - state.lastHitRing > 100) {
+            state.lastHitRing = now
+            playBell(soundRef.current, 0.4, hit === 'right' ? 0.4 : -0.35)
+          }
+          const amplitude = Math.hypot(angleRef.current, omegaRef.current / DAILY_BELL.omega0)
+          if (amplitude < 0.035) state.quiet += dt
+          else state.quiet = 0
+          if (state.quiet > 0.24 || state.elapsed > 7.5) {
+            finishSwing()
+            return
+          }
+          rafRef.current = window.requestAnimationFrame(tick)
+        }
+        rafRef.current = window.requestAnimationFrame(tick)
+      }
+      const beginDrop = () => {
+        stopRaf()
+        pendingDrawRef.current = null
+        angleRef.current = 0
+        omegaRef.current = 0
+        setAngle(0)
+        setBoxOpen(false)
+        updatePhase('dropping')
+        if (prefersReducedMotion()) {
+          ropeScaleRef.current = 1
+          setRopeScale(1)
+          updatePhase('idle')
+          return
+        }
+        ropeScaleRef.current = 0.06
+        setRopeScale(0.06)
+        const startedAt = performance.now()
+        const duration = 620
+        const tick = (now) => {
+          if (!mountedRef.current) return
+          const progress = Math.min(1, (now - startedAt) / duration)
+          const eased = 1 - Math.pow(1 - progress, 3)
+          const nextScale = 0.06 + 0.94 * eased
+          ropeScaleRef.current = nextScale
+          setRopeScale(nextScale)
+          if (progress < 1) {
+            rafRef.current = window.requestAnimationFrame(tick)
+          } else {
+            rafRef.current = null
+            ropeScaleRef.current = 1
+            setRopeScale(1)
+            if (phaseRef.current === 'dropping') updatePhase('idle')
+          }
+        }
+        rafRef.current = window.requestAnimationFrame(tick)
+      }
+      const handleFoldedAction = async () => {
+        if (untieBusyRef.current) return
+        const current = dailyRef.current
+        if (current === null) {
+          showNote(tRef.current('daily.stateUnavailable'))
+          void refreshDaily({ notify: false, force: true })
+          return
+        }
+        if (current.stage === 'done') {
+          showNote(tRef.current('daily.alreadyDone'))
+          return
+        }
+        if (current.stage === 'expired') {
+          showNote(tRef.current('daily.tooLate'))
+          return
+        }
+        if (current.stage === 'untied') {
+          showNote(tRef.current('daily.pullHint'))
+          return
+        }
+        untieBusyRef.current = true
+        setUntying(true)
+        try {
+          const next = await requestDaily('/daily/untie', 'POST')
+          if (!mountedRef.current) return
+          applyDaily(next, { notify: false })
+          if (next.stage === 'untied') {
+            showNote(tRef.current('daily.unsealedHint'))
+            beginDrop()
+          } else if (next.stage === 'done') {
+            showNote(tRef.current('daily.alreadyDone'))
+          } else if (next.stage === 'expired') {
+            showNote(tRef.current('daily.tooLate'))
+          }
+        } catch (error) {
+          if (!mountedRef.current) return
+          const code = error && typeof error.code === 'string' ? error.code : 'internal'
+          if (code === 'too_late') {
+            const previous = dailyRef.current
+            if (previous !== null) {
+              const expired = { ...previous, stage: 'expired', sign: null }
+              dailyRef.current = expired
+              setDaily(expired)
+            }
+            setBoxOpen(false)
+            setScrollOpen(false)
+            showNote(tRef.current('daily.tooLate'))
+            void refreshDaily({ notify: false, force: true })
+          } else if (code === 'unauthorized') {
+            showNote(tRef.current('daily.unauthorized'))
+          } else {
+            showNote(tRef.current('daily.untieFailed'))
+          }
+        } finally {
+          untieBusyRef.current = false
+          if (mountedRef.current) setUntying(false)
+        }
+      }
+      const onFoldedPointerDown = (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return
+        warmRitualAudio(soundRef.current)
+        playBell(soundRef.current, 0.24, 0.3)
+      }
+      const onFoldedClick = (event) => {
+        if (event.detail === 0) {
+          warmRitualAudio(soundRef.current)
+          playBell(soundRef.current, 0.24, 0.3)
+        }
+        void handleFoldedAction()
+      }
+      const beginPull = () => {
+        stopRaf()
+        pendingDrawRef.current = { state: 'pending' }
+        playBell(soundRef.current, 0.5, 0.1)
+        requestDailyDraw()
+        const rig = rigRef.current
+        const rigRect = rig ? rig.getBoundingClientRect() : null
+        const containerRight = panelRight()
+        const pivotScreenX = rigRect ? rigRect.left + DAILY_BELL.pivotX : window.innerWidth - 60
+        const rightLimit = dailyRightLimit(pivotScreenX, containerRight)
+        beginSwing({ startAngle: -0.92, startOmega: 0.6, rightLimit })
+      }
+      const onBellClick = (event) => {
+        if (event.detail !== 0) return
+        warmRitualAudio(soundRef.current)
+        playBell(soundRef.current, 0.24, 0.15)
+        const current = dailyRef.current
+        if (current === null || current.stage !== 'untied' || phaseRef.current !== 'idle') {
+          showNote(current !== null && current.stage === 'expired' ? tRef.current('daily.tooLate') : tRef.current('daily.pullHint'))
+          return
+        }
+        beginPull()
+      }
+      const onBellPointerDown = (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return
+        warmRitualAudio(soundRef.current)
+        playBell(soundRef.current, 0.2, 0.2)
+        const current = dailyRef.current
+        if (current === null || current.stage !== 'untied' || phaseRef.current !== 'idle') return
+        const rig = rigRef.current
+        if (!rig) return
+        const rigRect = rig.getBoundingClientRect()
+        const pivotScreenX = rigRect.left + DAILY_BELL.pivotX
+        const pivotScreenY = rigRect.top + DAILY_BELL.pivotY
+        const rightLimit = dailyRightLimit(pivotScreenX, panelRight())
+        try { event.currentTarget.setPointerCapture?.(event.pointerId) } catch { /* pointer capture is optional */ }
+        dragRef.current = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          pivotScreenX,
+          pivotScreenY,
+          rightLimit,
+          moved: false,
+          armed: false,
+          angle: angleRef.current,
+          omega: 0,
+          lastTime: performance.now(),
+          lastMoveAt: 0,
+          lastRingAt: 0,
+        }
+      }
+      const onBellPointerMove = (event) => {
+        const drag = dragRef.current
+        if (drag === null || drag.pointerId !== event.pointerId) return
+        const dx = event.clientX - drag.startX
+        const dy = event.clientY - drag.startY
+        if (!drag.moved && Math.hypot(dx, dy) < 4) return
+        if (!drag.moved) {
+          drag.moved = true
+          hideNote()
+          stopRaf()
+          updatePhase('dragging')
+        }
+        if (event.cancelable) event.preventDefault()
+        const raw = Math.atan2(event.clientX - drag.pivotScreenX, Math.max(1, event.clientY - drag.pivotScreenY))
+        const nextAngle = clampBellAngle(raw, drag.rightLimit)
+        const now = performance.now()
+        const dt = Math.max(0.008, (now - drag.lastTime) / 1000)
+        const delta = nextAngle - drag.angle
+        drag.omega = Math.max(-7.5, Math.min(7.5, (delta / dt + drag.omega * 0.4) / 1.4))
+        drag.lastTime = now
+        drag.lastMoveAt = now
+        drag.angle = nextAngle
+        const armThreshold = Math.min(DAILY_BELL.minPull, Math.max(0.08, drag.rightLimit * 0.55))
+        if (Math.abs(nextAngle) >= armThreshold) drag.armed = true
+        angleRef.current = nextAngle
+        setAngle(nextAngle)
+        if (now - drag.lastRingAt > 85) {
+          drag.lastRingAt = now
+          const swing = Math.min(1, Math.abs(delta / dt) / 4 + Math.abs(nextAngle) / 2.2)
+          playBell(soundRef.current, 0.16 + swing * 0.34, dailyBellPan(nextAngle))
+        }
+      }
+      const onBellPointerUp = (event) => {
+        const drag = dragRef.current
+        if (drag === null || drag.pointerId !== event.pointerId) return
+        dragRef.current = null
+        try { event.currentTarget.releasePointerCapture?.(event.pointerId) } catch { /* ignore */ }
+        const stillness = performance.now() - drag.lastMoveAt
+        const releaseOmega = drag.lastMoveAt > 0 && stillness < 120 ? drag.omega : 0
+        if (!drag.moved) {
+          updatePhase('idle')
+          showNote(tRef.current('daily.pullHint'))
+          return
+        }
+        if (!drag.armed) {
+          showNote(tRef.current('daily.pullHint'))
+          pendingDrawRef.current = null
+          beginSwing({ startAngle: drag.angle, startOmega: releaseOmega, rightLimit: drag.rightLimit })
+          return
+        }
+        hideNote()
+        playBell(soundRef.current, 0.52 + Math.min(0.28, Math.abs(releaseOmega) * 0.04), dailyBellPan(drag.angle))
+        beginPullForRelease(drag.angle, releaseOmega, drag.rightLimit)
+      }
+      const beginPullForRelease = (startAngle, startOmega, rightLimit) => {
+        stopRaf()
+        pendingDrawRef.current = { state: 'pending' }
+        requestDailyDraw()
+        beginSwing({ startAngle, startOmega, rightLimit })
+      }
+      const onBellPointerCancel = (event) => {
+        const drag = dragRef.current
+        if (drag === null || drag.pointerId !== event.pointerId) return
+        dragRef.current = null
+        try { event.currentTarget.releasePointerCapture?.(event.pointerId) } catch { /* ignore */ }
+        stopRaf()
+        pendingDrawRef.current = null
+        angleRef.current = 0
+        omegaRef.current = 0
+        setAngle(0)
+        updatePhase('idle')
+      }
+      const onStampClick = () => {
+        const current = dailyRef.current
+        if (!boxOpen || current === null || current.stage !== 'done' || !current.sign || phaseRef.current !== 'idle') return
+        hideNote()
+        setScrollOpen(true)
+      }
+      const closeScroll = (restoreFocus = false) => {
+        setScrollOpen(false)
+        if (restoreFocus) {
+          window.setTimeout(() => {
+            if (mountedRef.current) stampRef.current?.focus?.()
+          }, 20)
+        }
+      }
+
+      useEffect(() => {
+        mountedRef.current = true
+        void refreshDaily({ notify: false, force: true })
+        const timer = window.setInterval(() => {
+          if (document.visibilityState !== 'hidden') void refreshDaily({ notify: true })
+        }, 20000)
+        const onVisibility = () => {
+          if (document.visibilityState !== 'hidden') void refreshDaily({ notify: true })
+        }
+        document.addEventListener('visibilitychange', onVisibility)
+        return () => {
+          mountedRef.current = false
+          window.clearInterval(timer)
+          document.removeEventListener('visibilitychange', onVisibility)
+          if (rafRef.current !== null) {
+            window.cancelAnimationFrame(rafRef.current)
+            rafRef.current = null
+          }
+          clearNoteTimer()
+        }
+      }, [])
+
+      useEffect(() => {
+        if (!scrollOpen) return undefined
+        const onKeyDown = (event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault()
+            closeScroll(true)
+          }
+        }
+        const onPointerDownOutside = (event) => {
+          const target = event.target
+          if (scrollRef.current && target instanceof Node && scrollRef.current.contains(target)) return
+          if (stampRef.current && target instanceof Node && stampRef.current.contains(target)) return
+          closeScroll(false)
+        }
+        document.addEventListener('keydown', onKeyDown)
+        document.addEventListener('pointerdown', onPointerDownOutside, true)
+        const focusTimer = window.setTimeout(() => {
+          if (mountedRef.current) closeRef.current?.focus?.()
+        }, 40)
+        return () => {
+          document.removeEventListener('keydown', onKeyDown)
+          document.removeEventListener('pointerdown', onPointerDownOutside, true)
+          window.clearTimeout(focusTimer)
+        }
+      }, [scrollOpen])
+
+      const serverStage = daily && daily.stage ? daily.stage : null
+      const displayStage = serverStage === 'done' && phase !== 'idle' ? 'untied' : serverStage
+      const stageLabel = phase === 'dropping' ? t('daily.statusDropping')
+        : phase === 'swinging' || phase === 'awaiting' ? t('daily.statusSwinging')
+          : phase === 'retracting' ? t('daily.statusRetracting')
+            : displayStage === 'done' ? t('daily.statusDone')
+              : displayStage === 'untied' ? t('daily.statusUntied')
+                : displayStage === 'expired' ? t('daily.statusExpired')
+                  : displayStage === 'sealed' ? t('daily.statusSealed')
+                    : t('daily.statusLoading')
+      const hanging = serverStage === 'untied' || phase === 'dropping' || phase === 'dragging' || phase === 'swinging' || phase === 'awaiting' || phase === 'retracting'
+      const sign = serverStage === 'done' && daily && daily.sign ? daily.sign : null
+      const canView = boxOpen && sign !== null && phase === 'idle'
+      const currentRope = DAILY_BELL.ropeLength * (hanging ? ropeScale : 0)
+      const shownAngle = hanging ? angle : 0
+      const bellX = DAILY_BELL.pivotX + currentRope * Math.sin(shownAngle)
+      const bellY = DAILY_BELL.pivotY + currentRope * Math.cos(shownAngle)
+      const bellAria = t('daily.bellAria', { state: stageLabel })
+      const gradientId = `ly-bell-${uid}`
+      const boxTitle = sign ? sign.title : ''
+
+      return h('section', {
+        className: `ly-daily${hanging ? ' is-hanging' : ''}${phase === 'dragging' ? ' is-dragging' : ''}${canView ? ' is-open' : ''}`,
+        'aria-label': t('daily.title'),
+        'data-daily-widget': '',
+        'data-stage': serverStage || 'loading',
+        'data-phase': phase,
+        ref: rootRef,
+      },
+        h('div', { className: 'ly-daily-head' },
+          h('span', { className: 'ly-daily-title' }, t('daily.title')),
+          h('span', { className: `ly-daily-status is-${displayStage || 'loading'}`, role: 'status' }, stageLabel),
+        ),
+        h('div', { className: 'ly-daily-rig', ref: rigRef },
+          h('div', { className: 'ly-daily-peg', 'aria-hidden': 'true' }),
+          hanging
+            ? [
+              h('svg', { key: 'rope', className: 'ly-daily-rope', viewBox: '0 0 184 330', 'aria-hidden': 'true', focusable: 'false' },
+                h('line', { x1: DAILY_BELL.pivotX, y1: DAILY_BELL.pivotY, x2: bellX, y2: bellY - 17, stroke: 'rgba(22,8,4,.55)', strokeWidth: 9, strokeLinecap: 'round' }),
+                h('line', { x1: DAILY_BELL.pivotX, y1: DAILY_BELL.pivotY, x2: bellX, y2: bellY - 17, stroke: '#6a4726', strokeWidth: 6.6, strokeLinecap: 'round' }),
+                h('line', { x1: DAILY_BELL.pivotX, y1: DAILY_BELL.pivotY, x2: bellX, y2: bellY - 17, stroke: '#c4975d', strokeWidth: 3.8, strokeLinecap: 'round' }),
+                h('line', { x1: DAILY_BELL.pivotX, y1: DAILY_BELL.pivotY, x2: bellX, y2: bellY - 17, stroke: '#76522c', strokeWidth: 1.7, strokeLinecap: 'round', strokeDasharray: '2.4 4.2' }),
+              ),
+              h('button', {
+                key: 'bell',
+                type: 'button',
+                className: `ly-daily-bell${phase === 'dragging' ? ' is-grabbing' : ''}`,
+                style: { left: `${bellX}px`, top: `${bellY}px` },
+                'aria-label': t('daily.bellUntiedAria'),
+                'aria-disabled': phase !== 'idle',
+                onPointerDown: onBellPointerDown,
+                onPointerMove: onBellPointerMove,
+                onPointerUp: onBellPointerUp,
+                onPointerCancel: onBellPointerCancel,
+                onClick: onBellClick,
+              }, h(BellGlyph, { gradientId })),
+            ]
+            : h('button', {
+              key: 'folded',
+              type: 'button',
+              className: 'ly-daily-folded',
+              'aria-label': bellAria,
+              'aria-busy': untying || undefined,
+              onPointerDown: onFoldedPointerDown,
+              onClick: onFoldedClick,
+            },
+              h('svg', { className: 'ly-daily-folded-rope', viewBox: '0 0 124 122', 'aria-hidden': 'true', focusable: 'false' },
+                h('g', { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' },
+                  h('path', { d: 'M92 30 C80 22 60 26 45 34 C29 43 29 54 47 58 C67 63 89 56 83 45 C77 34 45 36 35 45 C25 54 41 64 65 62 C79 61 83 54 79 48', stroke: 'rgba(20,8,4,.5)', strokeWidth: 9, transform: 'translate(1 2)' }),
+                  h('path', { d: 'M92 30 C80 22 60 26 45 34 C29 43 29 54 47 58 C67 63 89 56 83 45 C77 34 45 36 35 45 C25 54 41 64 65 62 C79 61 83 54 79 48', stroke: '#6a4726', strokeWidth: 8 }),
+                  h('path', { d: 'M92 30 C80 22 60 26 45 34 C29 43 29 54 47 58 C67 63 89 56 83 45 C77 34 45 36 35 45 C25 54 41 64 65 62 C79 61 83 54 79 48', stroke: '#c89a5e', strokeWidth: 5.4 }),
+                  h('path', { d: 'M92 30 C80 22 60 26 45 34 C29 43 29 54 47 58 C67 63 89 56 83 45 C77 34 45 36 35 45 C25 54 41 64 65 62 C79 61 83 54 79 48', stroke: '#74502b', strokeWidth: 2, strokeDasharray: '2.3 5' }),
+                  h('path', { d: 'M60 40 C54 49 51 56 49 63', stroke: '#6f4a25', strokeWidth: 5.6 }),
+                  h('path', { d: 'M60 40 C54 49 51 56 49 63', stroke: '#d0a05f', strokeWidth: 2.9, strokeDasharray: '2 3' }),
+                ),
+                h('g', { fill: 'none', strokeLinecap: 'round' },
+                  h('path', { d: 'M67 53 C59 45 86 39 79 49 C72 58 65 55 69 49', stroke: '#7e1418', strokeWidth: 3.4 }),
+                  h('path', { d: 'M70 51 C72 59 65 64 64 69', stroke: '#ab2025', strokeWidth: 2.6 }),
+                  h('path', { d: 'M70 51 C76 57 79 62 83 65', stroke: '#ab2025', strokeWidth: 2.6 }),
+                  h('circle', { cx: 70, cy: 51, r: 3.5, fill: '#b82a2e', stroke: '#661014', strokeWidth: 1 }),
+                ),
+              ),
+              h('span', { className: 'ly-daily-folded-bell' }, h(BellGlyph, { gradientId })),
+            ),
+          h('div', { className: `ly-daily-box${boxOpen && sign !== null ? ' is-open' : ''}` },
+            h('div', { className: 'ly-daily-box-shadow', 'aria-hidden': 'true' }),
+            h('div', { className: 'ly-daily-box-mouth', 'aria-hidden': 'true' }),
+            h('div', { className: 'ly-daily-box-body', 'aria-hidden': 'true' },
+              h('span', { className: 'ly-daily-box-lip' }),
+              h('span', { className: 'ly-daily-box-latch' }),
+              h('span', { className: 'ly-daily-box-foot ly-daily-box-foot--left' }),
+              h('span', { className: 'ly-daily-box-foot ly-daily-box-foot--right' }),
+              h('span', { className: 'ly-daily-box-mark' }, boxTitle ? boxTitle.slice(0, 1) : '签'),
+            ),
+            h('div', { className: 'ly-daily-lid' },
+              h('div', { className: 'ly-daily-lid-outer', 'aria-hidden': 'true' },
+                h('span', { className: 'ly-daily-lid-border' }),
+                h('span', { className: 'ly-daily-lid-ornament' }, '✦'),
+                h('span', { className: 'ly-daily-lid-ornament ly-daily-lid-ornament--small' }, '✦'),
+              ),
+              h('button', {
+                type: 'button',
+                className: 'ly-daily-lid-inner',
+                ref: stampRef,
+                disabled: !canView,
+                tabIndex: canView ? 0 : -1,
+                'aria-label': t('daily.stampAria'),
+                onClick: onStampClick,
+              },
+                h('span', { className: 'ly-daily-lid-paper', 'aria-hidden': 'true' }),
+                h('span', { className: 'ly-daily-stamp', 'aria-hidden': 'true' }, t('daily.stampChar')),
+                h('span', { className: 'ly-daily-stamp-caption', 'aria-hidden': 'true' }, t('daily.stampCaption')),
+              ),
+            ),
+          ),
+        ),
+        note !== null
+          ? h('div', { key: note.id, className: 'ly-daily-note', role: 'status', 'aria-live': 'polite' }, note.text)
+          : null,
+        scrollOpen && sign !== null
+          ? h(DailyScroll, {
+            t,
+            sign,
+            date: daily ? daily.date : '',
+            scrollRef,
+            closeRef,
+            onClose: () => closeScroll(true),
+          })
+          : null,
+      )
+    }
+
     function LiuyaoPage({ t, useDocumentPortal }) {
       const Portal = useDocumentPortal()
       const titleId = useId()
@@ -2420,6 +3862,7 @@ window.__ModuleLoader__.load({
       const [selection, setSelection] = useState(() => readStoredSelection())
       const [soundEnabled, setSoundEnabled] = useState(() => readSoundPreference())
       const [coinId, setCoinId] = useState(() => readCoinPreference())
+      const [profileForm, setProfileForm] = useState(() => readStoredProfileForm())
       const [casting, setCasting] = useState(null)
       const [settingsOpen, setSettingsOpen] = useState(false)
       const [options, setOptions] = useState(null)
@@ -2616,12 +4059,17 @@ window.__ModuleLoader__.load({
 
       const saveSettings = useCallback((value) => {
         if (!value) return
-        const { selection: nextSelection, soundEnabled: nextSound, coinId: nextCoin } = value
+        const { selection: nextSelection, soundEnabled: nextSound, coinId: nextCoin, profile: nextProfile } = value
         setSoundEnabled(nextSound === true)
         writeSoundPreference(nextSound === true)
         const chosenCoin = coinStyleOf(nextCoin).id
         setCoinId(chosenCoin)
         writeCoinPreference(chosenCoin)
+        if (nextProfile) {
+          const storedProfile = sanitizeProfileForm(nextProfile)
+          writeStoredProfileForm(storedProfile)
+          setProfileForm(storedProfile)
+        }
         const defaults = options && options.defaultSelection
           ? options.defaultSelection
           : (dataRef.current && dataRef.current.model ? { ...dataRef.current.model, team: dataRef.current.model.team !== false } : null)
@@ -2747,6 +4195,7 @@ window.__ModuleLoader__.load({
             reasoningEffort: selection.reasoningEffort ?? null,
             team: selection.team !== false,
           }
+        const profilePayload = buildProfilePayload(profileForm)
         try {
           let response
           try {
@@ -2763,6 +4212,7 @@ window.__ModuleLoader__.load({
                 question,
                 requestId,
                 ...(selectionPayload === undefined ? {} : { selection: selectionPayload }),
+                ...(profilePayload === null ? {} : { profile: profilePayload }),
               }),
             }, 30000)
           } catch (error) {
@@ -2841,7 +4291,7 @@ window.__ModuleLoader__.load({
         } finally {
           if (mountedRef.current) setSubmitting(false)
         }
-      }, [askText, beginCasting, refresh, selection, soundEnabled, submitting])
+      }, [askText, beginCasting, profileForm, refresh, selection, soundEnabled, submitting])
 
       const openResult = useCallback((id) => {
         const current = dataRef.current
@@ -2978,14 +4428,17 @@ window.__ModuleLoader__.load({
                 ),
               ),
               data !== null
-                ? h('div', { className: 'ly-meta' },
-                  h(QuotaBadge, { data, t }),
-                  h(ModeBadge, {
-                    model: effectiveModel || data.model || {},
-                    t,
-                    disabled: casting !== null,
-                    onOpen: openSettings,
-                  }),
+                ? h('div', { className: 'ly-top-right' },
+                  h('div', { className: 'ly-meta' },
+                    h(QuotaBadge, { data, t }),
+                    h(ModeBadge, {
+                      model: effectiveModel || data.model || {},
+                      t,
+                      disabled: casting !== null,
+                      onOpen: openSettings,
+                    }),
+                  ),
+                  h(DailyBell, { t, soundEnabled, initialDaily: data.daily }),
                 )
                 : null,
             ),
@@ -3056,6 +4509,7 @@ window.__ModuleLoader__.load({
             limits: options ? options.limits : null,
             soundEnabled,
             coinId,
+            profile: profileForm,
             onClose: closeSettings,
             onRetry: loadOptions,
             onSave: saveSettings,
@@ -3093,6 +4547,8 @@ window.__ModuleLoader__.load({
   --ly-gold-500: #9b6121;
   --ly-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", "Times New Roman", serif;
   --ly-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ly-daily-pivot-x: 122px;
+  --ly-daily-pivot-y: 30px;
 }
 .ly-root *, .ly-root *::before, .ly-root *::after,
 .ly-modal-layer *, .ly-modal-layer *::before, .ly-modal-layer *::after { box-sizing: border-box; }
@@ -3793,10 +5249,124 @@ button.ly-record:focus-visible { outline: 2px solid #ffe6a8; outline-offset: 3px
   to { top: calc(100% - 5px); }
 }
 
+/* ---------- Personal context form ---------- */
+.ly-profile { margin: 0; padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 12px; border: 1px solid rgba(245, 212, 142, 0.22); border-radius: 16px; background: linear-gradient(160deg, rgba(31, 4, 10, 0.54), rgba(74, 9, 19, 0.22)); min-width: 0; }
+.ly-profile-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 9px; width: fit-content; padding: 0 4px; margin-left: -2px; font-family: var(--ly-serif); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; color: #f6d997; }
+.ly-profile-title small { font-family: var(--ly-sans); font-size: 10.5px; font-weight: 400; letter-spacing: 0.04em; color: rgba(248, 227, 177, 0.68); }
+.ly-profile-lead { margin: 0; font-size: 11px; line-height: 1.75; color: rgba(248, 227, 177, 0.8); }
+.ly-segmented--wrap { flex-wrap: wrap; border-radius: 16px; }
+.ly-profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.ly-profile-grid--lunar { grid-template-columns: 1.08fr 1fr 1fr 1.05fr; }
+.ly-profile-grid--pillars { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.ly-profile-grid--places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ly-profile-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ly-profile-field-label { font-size: 10.5px; line-height: 1.5; letter-spacing: 0.04em; color: rgba(248, 227, 177, 0.74); white-space: nowrap; }
+.ly-input { appearance: none; width: 100%; min-height: 38px; padding: 7px 10px; border-radius: 10px; border: 1px solid rgba(247, 213, 143, 0.3); background-color: rgba(24, 2, 7, 0.58); color: #ffeecb; font-family: var(--ly-serif); font-size: 14px; line-height: 1.4; outline: none; color-scheme: dark; }
+.ly-input::placeholder { color: rgba(247, 224, 170, 0.42); font-family: var(--ly-sans); font-size: 11px; }
+.ly-input:focus { border-color: rgba(255, 225, 155, 0.8); box-shadow: 0 0 0 3px rgba(243, 201, 117, 0.14); }
+.ly-select--compact { min-height: 38px; padding: 7px 28px 7px 9px; border-radius: 10px; font-size: 14px; background-position: calc(100% - 14px) 50%, calc(100% - 8px) 50%; }
+.ly-profile-check { display: inline-flex; align-items: center; gap: 7px; width: fit-content; font-size: 12px; line-height: 1.5; color: rgba(250, 229, 181, 0.9); cursor: pointer; }
+.ly-profile-check input { width: 15px; height: 15px; margin: 0; accent-color: #d6a24e; }
+.ly-profile-person { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px dashed rgba(245, 212, 142, 0.16); }
+.ly-profile-person-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 10px; }
+.ly-profile-gender, .ly-profile-name { max-width: 270px; }
+.ly-mask-toggle { display: inline-flex; align-items: center; gap: 7px; position: relative; cursor: pointer; font-size: 11.5px; line-height: 1.5; color: rgba(248, 227, 177, 0.84); user-select: none; -webkit-user-select: none; }
+.ly-mask-toggle input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.ly-mask-track { position: relative; flex: none; width: 34px; height: 19px; border-radius: 99px; border: 1px solid rgba(247, 220, 155, 0.32); background: rgba(20, 2, 6, 0.7); transition: background 0.18s ease, border-color 0.18s ease; }
+.ly-mask-track i { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #b99056; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); transition: transform 0.18s ease, background 0.18s ease; }
+.ly-mask-toggle input:checked + .ly-mask-track { background: linear-gradient(180deg, #e9bd69, #ad772d); border-color: rgba(255, 236, 180, 0.7); }
+.ly-mask-toggle input:checked + .ly-mask-track i { transform: translateX(15px); background: #3a1609; }
+.ly-mask-toggle input:focus-visible + .ly-mask-track { outline: 2px solid #ffe6a8; outline-offset: 2px; }
+.ly-profile-privacy { margin: 0; padding: 8px 10px; border-left: 2px solid rgba(212, 157, 84, 0.5); border-radius: 0 8px 8px 0; background: rgba(16, 2, 5, 0.28); font-size: 10.5px; line-height: 1.7; color: rgba(248, 226, 176, 0.72); }
+.ly-profile-error { margin: 0; padding: 9px 11px; border-radius: 9px; border: 1px solid rgba(255, 153, 124, 0.4); background: rgba(93, 12, 18, 0.55); color: #ffe3d2; font-size: 12px; line-height: 1.65; }
+
+/* ---------- Daily bell and narrow scroll ---------- */
+.ly-top-right { position: relative; display: flex; flex-direction: column; align-items: flex-end; min-width: 0; }
+.ly-daily { position: absolute; top: calc(100% + 10px); right: 0; z-index: 9; width: 184px; pointer-events: none; color: #f5dda4; font-family: var(--ly-sans); isolation: isolate; }
+.ly-daily-head { display: flex; align-items: center; justify-content: space-between; gap: 7px; height: 20px; padding: 0 1px 0 3px; pointer-events: none; white-space: nowrap; }
+.ly-daily-title { font-family: var(--ly-serif); font-size: 12.5px; line-height: 1; font-weight: 600; letter-spacing: 0.14em; color: #f4d797; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
+.ly-daily-status { padding: 3px 7px; border-radius: 99px; border: 1px solid rgba(246, 214, 150, 0.22); background: rgba(28, 3, 8, 0.5); font-size: 9.5px; line-height: 1.2; letter-spacing: 0.04em; color: rgba(248, 227, 177, 0.82); }
+.ly-daily-status.is-done { border-color: rgba(246, 214, 150, 0.52); color: #ffe4a9; background: rgba(58, 8, 12, 0.72); }
+.ly-daily-status.is-expired { color: rgba(248, 227, 177, 0.62); }
+.ly-daily-rig { position: relative; width: 184px; height: 330px; pointer-events: none; }
+.ly-daily-peg { position: absolute; z-index: 2; left: var(--ly-daily-pivot-x); top: calc(var(--ly-daily-pivot-y) - 15px); width: 24px; height: 19px; transform: translateX(-50%); }
+.ly-daily-peg::before { content: ""; position: absolute; left: 50%; top: 1px; width: 24px; height: 6px; transform: translateX(-50%); border-radius: 6px; background: linear-gradient(180deg, #f7d591 0%, #bd8640 52%, #653d16 100%); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 242, 198, 0.55); }
+.ly-daily-peg::after { content: ""; position: absolute; left: 50%; top: 5px; width: 10px; height: 11px; transform: translateX(-50%); border-radius: 50%; border: 2.2px solid #c9974d; border-top-color: transparent; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+.ly-daily-rope { position: absolute; inset: 0; z-index: 1; width: 184px; height: 330px; overflow: visible; pointer-events: none; }
+.ly-daily-bell { position: absolute; z-index: 4; width: 58px; height: 67px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: grab; pointer-events: auto; transform: translate(-50%, -50%); touch-action: none; user-select: none; -webkit-user-select: none; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.42)); outline: none; }
+.ly-daily-bell.is-grabbing { cursor: grabbing; }
+.ly-daily-bell:focus-visible { outline: 2px solid #ffe6a8; outline-offset: 2px; }
+.ly-daily-bell-glyph { display: block; width: 100%; height: 100%; overflow: visible; }
+.ly-daily-folded { position: absolute; z-index: 4; left: 30px; top: 0; width: 124px; height: 122px; padding: 0; border: 0; background: transparent; cursor: pointer; pointer-events: auto; touch-action: manipulation; outline: none; }
+.ly-daily-folded:focus-visible { outline: 2px solid #ffe6a8; outline-offset: 1px; border-radius: 20px; }
+.ly-daily-folded-rope { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.36)); }
+.ly-daily-folded-bell { position: absolute; left: 24px; top: 58px; display: block; width: 48px; height: 56px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4)); }
+.ly-daily-box { position: absolute; z-index: 3; left: var(--ly-daily-pivot-x); top: 202px; width: 104px; height: 128px; transform: translateX(-50%); pointer-events: none; }
+.ly-daily-box-shadow { position: absolute; left: -9px; right: -9px; bottom: -13px; height: 18px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 72%); filter: blur(3px); }
+.ly-daily-box-mouth { position: absolute; left: 7px; right: 7px; top: 66px; height: 16px; border-radius: 50%; background: #130705; box-shadow: inset 0 4px 8px #000, 0 0 0 2px rgba(184, 131, 61, 0.48); z-index: 0; }
+.ly-daily-box-body { position: absolute; z-index: 1; left: 2px; right: 2px; bottom: 0; height: 54px; overflow: hidden; border-radius: 6px 6px 9px 9px; border: 1px solid rgba(244, 205, 133, 0.55); background-color: #4d0c13; background-image: radial-gradient(circle at 22% 32%, rgba(255, 214, 150, 0.09) 0 1px, transparent 1.5px), radial-gradient(circle at 76% 64%, rgba(0, 0, 0, 0.26) 0 1px, transparent 1.7px), linear-gradient(165deg, #7c1b20 0%, #4a0b11 45%, #280509 100%); background-size: 23px 19px, 29px 27px, 100% 100%; box-shadow: inset 0 1px 0 rgba(255, 223, 162, 0.25), inset 0 -10px 12px rgba(0, 0, 0, 0.35), 0 8px 14px rgba(0, 0, 0, 0.42); }
+.ly-daily-box-lip { position: absolute; left: 0; right: 0; top: 0; height: 7px; background: linear-gradient(180deg, #d9ad5f, #875622); opacity: 0.86; }
+.ly-daily-box-latch { position: absolute; left: 50%; top: 11px; width: 12px; height: 16px; transform: translateX(-50%); border-radius: 3px 3px 5px 5px; background: linear-gradient(90deg, #f1d28e, #c18d3e 50%, #75501f); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
+.ly-daily-box-foot { position: absolute; bottom: -5px; width: 11px; height: 7px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, #6d461c, #c18d3e 55%, #5b3714); }
+.ly-daily-box-foot--left { left: 7px; }
+.ly-daily-box-foot--right { right: 7px; }
+.ly-daily-box-mark { position: absolute; left: 50%; bottom: 13px; transform: translateX(-50%); font-family: var(--ly-serif); font-size: 12px; line-height: 1; color: rgba(248, 214, 150, 0.5); }
+.ly-daily-lid { position: absolute; z-index: 2; left: 2px; right: 2px; top: 12px; height: 62px; transform-origin: 50% 100%; transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.24, 1); }
+.ly-daily-box.is-open .ly-daily-lid { transform: translateY(-12px) rotateX(6deg); }
+.ly-daily-lid-outer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 13px; overflow: hidden; border-radius: 6px 6px 3px 3px; border: 1px solid rgba(244, 205, 133, 0.62); background-color: #5a0d15; background-image: radial-gradient(circle at 20% 24%, rgba(255, 208, 140, 0.14) 0 1px, transparent 1.6px), radial-gradient(circle at 78% 72%, rgba(0, 0, 0, 0.28) 0 1px, transparent 1.7px), linear-gradient(165deg, #8e2428 0%, #5a0d15 46%, #34070c 100%); background-size: 21px 17px, 27px 23px, 100% 100%; box-shadow: inset 0 1px 0 rgba(255, 227, 170, 0.32), 0 3px 6px rgba(0, 0, 0, 0.4); transition: opacity 0.25s ease, visibility 0.25s; }
+.ly-daily-lid-border { position: absolute; inset: 6px; border-radius: 3px; border: 1px solid rgba(243, 207, 139, 0.35); pointer-events: none; }
+.ly-daily-lid-ornament { position: relative; color: rgba(247, 211, 142, 0.82); font-size: 15px; line-height: 1; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+.ly-daily-lid-ornament--small { font-size: 9px; opacity: 0.75; }
+.ly-daily-lid-inner { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; overflow: hidden; border-radius: 6px 6px 3px 3px; border: 1px solid rgba(244, 205, 133, 0.62); background: linear-gradient(170deg, #5b1417, #36090e); opacity: 0; visibility: hidden; pointer-events: none; cursor: pointer; transition: opacity 0.28s ease 0.12s, visibility 0.28s; outline: none; }
+.ly-daily-box.is-open .ly-daily-lid-outer { opacity: 0; visibility: hidden; }
+.ly-daily-box.is-open .ly-daily-lid-inner { opacity: 1; visibility: visible; pointer-events: auto; }
+.ly-daily-lid-inner:focus-visible { outline: 2px solid #ffe6a8; outline-offset: 3px; }
+.ly-daily-lid-paper { position: absolute; inset: 5px; border-radius: 4px 4px 2px 2px; background-color: #e2cc9d; background-image: radial-gradient(circle at 22% 32%, rgba(111, 68, 28, 0.17) 0 1px, transparent 1.6px), radial-gradient(circle at 78% 24%, rgba(126, 78, 32, 0.14) 0 1px, transparent 1.6px), radial-gradient(circle at 64% 76%, rgba(110, 70, 32, 0.12) 0 1px, transparent 1.8px), linear-gradient(160deg, #f0e1bc 0%, #dcc595 55%, #c8a972 100%); background-size: 23px 19px, 31px 27px, 37px 29px, 100% 100%; box-shadow: inset 0 0 0 1px rgba(110, 68, 25, 0.35), inset 0 0 12px rgba(88, 47, 15, 0.28); }
+.ly-daily-stamp { position: relative; z-index: 1; display: grid; place-items: center; width: 37px; height: 37px; border-radius: 7px; border: 2px solid rgba(133, 21, 24, 0.9); background: radial-gradient(circle at 35% 28%, rgba(185, 56, 44, 0.96), rgba(122, 18, 22, 0.97)); color: #ffe9c1; font-family: var(--ly-serif); font-size: 23px; line-height: 1; font-weight: 700; box-shadow: 0 0 0 1px rgba(255, 231, 180, 0.26), inset 0 0 4px rgba(60, 5, 8, 0.55); text-shadow: 0 1px 1px rgba(50, 0, 0, 0.55); }
+.ly-daily-stamp-caption { position: relative; z-index: 1; font-family: var(--ly-serif); font-size: 8px; line-height: 1.3; letter-spacing: 0.12em; white-space: nowrap; color: #572014; opacity: 0.82; }
+.ly-daily-note { position: absolute; z-index: 20; top: 26px; right: 176px; width: 252px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(245, 211, 144, 0.42); background: linear-gradient(160deg, rgba(52, 7, 13, 0.97), rgba(26, 3, 8, 0.97)); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 230, 178, 0.14); color: #ffe7b6; font-size: 12px; line-height: 1.75; pointer-events: none; animation: ly-daily-note-in 0.22s ease-out both; }
+.ly-daily-note::after { content: ""; position: absolute; right: -6px; top: 16px; width: 11px; height: 11px; transform: rotate(45deg); border-top: 1px solid rgba(245, 211, 144, 0.42); border-right: 1px solid rgba(245, 211, 144, 0.42); background: #2a050b; }
+@keyframes ly-daily-note-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.ly-daily-scroll { position: absolute; z-index: 30; right: 134px; top: 14px; width: 252px; height: clamp(392px, 68vh, 500px); pointer-events: auto; outline: none; filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.48)); transform-origin: 100% 24%; animation: ly-daily-scroll-open 0.42s cubic-bezier(0.2, 0.8, 0.24, 1) both; }
+@keyframes ly-daily-scroll-open { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-7px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); } }
+.ly-daily-scroll-paper { position: absolute; inset: 9px 0; overflow: visible; background-color: #e4cf9f; background-image: radial-gradient(circle at 18% 14%, rgba(125, 78, 36, 0.16) 0 1.2px, transparent 1.8px), radial-gradient(circle at 72% 44%, rgba(125, 78, 36, 0.11) 0 1px, transparent 1.6px), radial-gradient(circle at 40% 82%, rgba(110, 72, 30, 0.13) 0 1px, transparent 1.6px), linear-gradient(100deg, #b99a66 0%, #e4cf9f 8%, #f1e3c2 30%, #e6d3a9 68%, #c8ad79 91%, #a88856 100%); background-size: 37px 31px, 43px 39px, 29px 37px, 100% 100%; box-shadow: inset 0 0 0 1px rgba(79, 48, 20, 0.45), inset 12px 0 18px -11px rgba(66, 38, 14, 0.52), inset -12px 0 18px -11px rgba(66, 38, 14, 0.52), 0 0 0 1px rgba(255, 241, 196, 0.15); }
+.ly-daily-scroll-rod { position: absolute; z-index: 3; left: -9px; right: -9px; height: 16px; border-radius: 8px; background: linear-gradient(180deg, #ab7b43 0%, #5f3b1e 35%, #2d180c 72%, #7a5027 100%); box-shadow: inset 0 1px 0 rgba(255, 224, 164, 0.5), inset 0 -2px 3px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.35); }
+.ly-daily-scroll-rod::before, .ly-daily-scroll-rod::after { content: ""; position: absolute; top: 50%; width: 9px; height: 20px; transform: translateY(-50%); border-radius: 4px; background: linear-gradient(180deg, #e4c17f 0%, #8e622e 48%, #432611 100%); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+.ly-daily-scroll-rod::before { left: -3px; }
+.ly-daily-scroll-rod::after { right: -3px; }
+.ly-daily-scroll-rod--top { top: 1px; }
+.ly-daily-scroll-rod--bottom { bottom: 1px; }
+.ly-daily-scroll-close { position: absolute; z-index: 6; top: 5px; right: -10px; appearance: none; display: grid; place-items: center; width: 27px; height: 27px; padding: 0; border-radius: 50%; border: 1px solid rgba(247, 216, 158, 0.55); background: radial-gradient(circle at 35% 30%, #7b1d23, #3c090e); color: #ffe2a8; font-family: var(--ly-sans); font-size: 17px; line-height: 1; cursor: pointer; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45); }
+.ly-daily-scroll-close:hover { background: radial-gradient(circle at 35% 30%, #973039, #4f0d14); }
+.ly-daily-scroll-close:focus-visible { outline: 2px solid #ffe6a8; outline-offset: 2px; }
+.ly-daily-scroll-flow { position: absolute; inset: 19px 9px 17px 11px; overflow: hidden; writing-mode: vertical-rl; text-orientation: upright; color: #2d1b10; font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "STSong", serif; font-size: 12.5px; line-height: 1.65; letter-spacing: 0.04em; }
+.ly-daily-scroll-flow p { margin: 0; }
+.ly-ds-head { display: block; }
+.ly-ds-kicker { display: inline-block; margin-bottom: 8px; font-family: var(--ly-sans); font-size: 9px; line-height: 1.5; letter-spacing: 0.12em; color: #7a3c24; }
+.ly-ds-title { display: inline-block; margin: 0 0 0 5px; font-family: "Songti SC", "STSong", "Kaiti SC", serif; font-size: 25px; line-height: 1.12; font-weight: 700; letter-spacing: 0.08em; color: #7b1316; }
+.ly-ds-level { display: inline-block; margin-top: 6px; font-size: 12px; line-height: 1.6; font-weight: 600; letter-spacing: 0.08em; color: #5a2b15; }
+.ly-ds-poem { padding-right: 5px; font-family: "Songti SC", "STSong", "Kaiti SC", serif; font-size: 14.5px; line-height: 1.8; font-weight: 700; letter-spacing: 0.08em; color: #4a1610; }
+.ly-ds-reading { padding-right: 5px; line-height: 1.68; letter-spacing: 0.03em; color: #2c1a0f; }
+.ly-ds-advice { padding-right: 5px; font-size: 12px; line-height: 1.65; color: #3b2315; }
+.ly-ds-label { display: inline-block; width: 1.25em; height: 1.25em; margin-bottom: 5px; text-align: center; border-radius: 4px; background: #8d1e20; color: #f8e3ba; font-family: "Songti SC", "STSong", serif; font-size: 11px; line-height: 1.25em; font-weight: 700; }
+.ly-ds-foot { padding-right: 5px; font-family: var(--ly-sans); font-size: 9px; line-height: 1.5; letter-spacing: 0.06em; color: #735033; }
+@media (max-width: 860px) {
+  .ly-top-right { width: 100%; align-items: stretch; }
+  .ly-top-right .ly-meta { justify-content: flex-start; }
+  .ly-daily { position: relative; top: auto; right: auto; align-self: flex-end; margin-top: 6px; }
+  .ly-daily-note { right: 0; top: 26px; width: min(266px, calc(100vw - 44px)); }
+  .ly-daily-note::after { display: none; }
+  .ly-daily-scroll { right: 0; top: 8px; width: min(252px, calc(100vw - 36px)); height: clamp(372px, 64vh, 470px); }
+}
+
 @media (max-width: 760px) {
   .ly-frame { padding: 16px 14px 18px; }
   .ly-topbar { align-items: flex-start; }
   .ly-meta { justify-content: flex-start; }
+  .ly-profile { padding: 11px 11px 12px; }
+  .ly-profile-grid, .ly-profile-grid--lunar, .ly-profile-grid--pillars, .ly-profile-grid--places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ly-profile-grid--pillars .ly-profile-field:last-child { grid-column: 1 / -1; max-width: 160px; }
+  .ly-profile-person-head { align-items: flex-start; }
   .ly-disc-wrap { width: clamp(240px, 68vw, 350px); }
   .ly-tagline { font-size: 22px; }
   .ly-records { grid-template-columns: 1fr; }
@@ -3881,6 +5451,8 @@ button.ly-record:focus-visible { outline: 2px solid #ffe6a8; outline-offset: 3px
   .ly-ritual-line.is-visible { animation: none !important; }
   .ly-scroll-clip { animation: none !important; clip-path: none !important; opacity: 1 !important; }
   .ly-scroll-rod--left, .ly-scroll-rod--bottom { animation: none !important; }
+  .ly-daily-scroll, .ly-daily-note { animation: none !important; }
+  .ly-daily-lid, .ly-mask-track, .ly-mask-track i { transition: none !important; }
 }
 `
 
@@ -3927,6 +5499,22 @@ button.ly-record:focus-visible { outline: 2px solid #ffe6a8; outline-offset: 3px
         hasNewerCompletedReading,
         selectionKey,
         verticalParagraphs,
+        defaultProfileForm,
+        normalizeProfileForm,
+        profileFormErrors,
+        sanitizeProfileForm,
+        buildProfilePayload,
+        readStoredProfileForm,
+        writeStoredProfileForm,
+        PROFILE_STORAGE_KEY,
+        PROFILE_JIAZI,
+        PROFILE_LUNAR_MONTHS,
+        PROFILE_LUNAR_DAYS,
+        DAILY_BELL,
+        dailyRightLimit,
+        clampBellAngle,
+        stepBell,
+        normalizeDailyState,
       },
     }
   },
